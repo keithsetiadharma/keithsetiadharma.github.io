@@ -4,14 +4,16 @@ Keith Setiadharma's portfolio, live at https://keithsetiadharma.com. Its job is 
 
 ## Current state
 
-Plain HTML and CSS. No build step, no dependencies. Only `study/` uses JavaScript.
+Plain HTML and CSS. No build step, no dependencies. JavaScript is only in `home.js` and `study/`.
 
 - `index.html`: home page, with the project case studies on the same page
 - `resume.html`: web resume, and the source for `resume.pdf`
 - `style.css`: styles for `index.html` (`resume.html` has its own). It's linked as `style.css?v=N`. Raise N whenever it changes, or returning visitors see the new page with old styles.
-- `images/`: Keith's photo and project thumbnails, once he adds them
+- `home.js`: plays the showcase at the top and opens a project when a link points to it. Linked as `home.js?v=N`, same rule. Without it, the page still shows and links to everything.
+- `video/`: muted recordings of the projects running, for the showcase. Keep each under about 500 KB.
+- `images/`: project pictures, the study picture, and Keith's photo once he adds it
 - `favicon.svg`: the browser icon, a white K on dark blue
-- `study/`: the gothic study version, at `/study/` (see below). The home page links to it in the footer.
+- `study/`: the gothic study version, at `/study/` (see below). The home page has "Enter the study" buttons in the top bar and near the bottom.
 - `CNAME`: the custom domain. Don't delete or edit it.
 - `.nojekyll`: makes GitHub Pages serve the files as they are
 
@@ -37,7 +39,7 @@ Plain HTML and CSS. No build step, no dependencies. Only `study/` uses JavaScrip
 - With no clicks: that Moegotchi won Best Solo Hack at Fall Hacks 26
 - Within two clicks: any project's case study
 
-The photo and thumbnails are still dashed placeholder frames. A comment above each one in `index.html` has the `<img>` tag to swap in. Photo: 800 x 1000. Thumbnails: 1600 x 1000.
+The photo is still a dashed placeholder frame. A comment above it in `index.html` has the `<img>` tag to swap in. Photo: 800 x 1000.
 
 **A plain list of projects always exists.** However themed the site gets, all projects stay reachable as a simple, skimmable list.
 
@@ -56,6 +58,13 @@ The photo and thumbnails are still dashed placeholder frames. A comment above ea
 - Red Hat Display for headings, Red Hat Text for everything else.
 - Keep it clean. A project shows only its thumbnail and name, and the details sit in a dropdown.
 - Don't use Moegotchi art as the site's branding.
+
+## The home page
+
+- Clean, minimal and fluid, like Apple's site. Order: name and links, showcase, project gallery, study, footer.
+- The showcase is a dark blue card that opens to full width on scroll. Its videos sit in a window or phone frame, with real text beside them. It has a Pause button, stops when off screen, and doesn't start by itself under `prefers-reduced-motion`.
+- `video/moegotchi.mp4` is the real extension in its mock mode, on made-up pages. `video/desire-path.mp4` is the real frontend in its demo mode, with its built-in sample routes and a sped-up run.
+- To add a project: a `.scene` and a tab in the showcase, and a `<details>` in the gallery.
 
 ## The study
 
