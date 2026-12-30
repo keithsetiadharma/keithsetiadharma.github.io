@@ -9,7 +9,8 @@ Plain HTML and CSS. No build step, no dependencies, no JavaScript.
 - `index.html`: home page, with the project case studies on the same page
 - `resume.html`: web resume, and the source for `resume.pdf`
 - `style.css`: styles for `index.html` (`resume.html` has its own)
-- `sprites/`: Moegotchi pixel art
+- `sprites/`: Moegotchi pixel art, for its case study only
+- `favicon.svg`: the browser icon, a white K on dark blue
 - `CNAME`: the custom domain. Don't delete or edit it.
 - `.nojekyll`: makes GitHub Pages serve the files as they are
 
@@ -39,7 +40,7 @@ The photo isn't on the site yet. A comment in `index.html` marks where it goes.
 
 **A plain list of projects always exists.** However themed the site gets, all projects stay reachable as a simple, skimmable list.
 
-**Accessible.** Everything works by keyboard with a visible focus outline. Images have alt text, or empty alt text if decorative. Text has strong contrast in light and dark mode. Motion is turned off under `prefers-reduced-motion`. Keep the skip link.
+**Accessible.** Everything works by keyboard with a visible focus outline. Images have alt text, or empty alt text if decorative. Text has strong contrast. Motion is turned off under `prefers-reduced-motion`. Keep the skip link.
 
 **Works on phones.** Check at 360px wide. No sideways scrolling.
 
@@ -47,16 +48,22 @@ The photo isn't on the site yet. A comment in `index.html` marks where it goes.
 
 **Original art only.** Art, fonts and sounds are original or properly licensed. Real text stays real text, never baked into an image.
 
+## Look
+
+- Modern and plain: dark blue (`--blue`) with shades of white. The colours are variables at the top of `style.css`. Don't add other accent colours.
+- One light theme on purpose. The page looks the same when a device is in dark mode.
+- Red Hat Display for headings, Red Hat Text for everything else.
+- Keep Moegotchi art inside the Moegotchi case study. It isn't the site's branding.
+- Each project gets one figure that shows how it works.
+
 ## Content
 
 - Never invent facts, numbers, quotes or results. If something is missing, ask Keith.
 - Case studies cover the problem, how it works, the challenges and what's next. The award or event, Keith's role, the stack and the links come first.
-- Say what Keith did and what teammates did. Desire Path was a team of 4, and he worked on the backend.
+- Say what Keith did and what teammates did. Desire Path was a team of 4, and he worked on the backend. Ultimate Dojo Showdown was a team of 5, and he worked on competitions, matchmaking and rounds.
 - Write in first person, in plain and specific words. Body lines stay under 80 characters.
 - If a fact appears in both `index.html` and the resume, change both.
 
 ## Where it's going
 
-The next version is a candlelit gothic study. A newspaper on the desk is the front page, books on the shelves are projects, and frames on the wall hold highlights. The plan is a static Next.js export with TypeScript, Tailwind CSS and Framer Motion, with one data file per project and one template for every project page.
-
-Don't start the theme or the move to Next.js unless Keith asks. The art style, pixel art or layered illustration, isn't decided yet. If the theme and the 30-second test conflict, the test wins.
+The focus is this plain site. A themed version, a gothic study with projects as books, is only a maybe. Don't start it, or a move to Next.js, unless Keith asks.

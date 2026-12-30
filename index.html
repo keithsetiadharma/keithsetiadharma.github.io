@@ -10,19 +10,21 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://keithsetiadharma.com/">
 <link rel="canonical" href="https://keithsetiadharma.com/">
-<link rel="icon" href="sprites/kitty-happy.svg">
+<link rel="icon" href="favicon.svg">
+<meta name="theme-color" content="#12285f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#moegotchi">Skip to projects</a>
+<a class="skip" href="#projects">Skip to projects</a>
 
 <header class="hero">
 <div class="wrap">
-<div>
 <h1>Keith Setiadharma</h1>
+<div class="intro">
+<div>
 <p class="want">I’m looking for a software co-op for Summer 2027.</p>
 <p>I’m a Computing Science student at Simon Fraser University in Burnaby, BC. I like building software with some character to it, and I work mostly in Python, JavaScript and C++. Outside class I go to hackathons and tutor math and science.</p>
 <ul class="links">
@@ -33,32 +35,49 @@
 </ul>
 </div>
 <!-- Photo: add photo.jpg to this folder, then put
-     <img src="photo.jpg" alt="Keith Setiadharma" width="232" height="232"> here. -->
+     <img src="photo.jpg" alt="Keith Setiadharma" width="320" height="320"> here, above the award. -->
 <a class="award" href="#moegotchi">
-<img src="sprites/kitty-happy.svg" alt="Kitty, a pixel-art cat from Moegotchi, looking happy" width="232" height="232">
-<b>Best Solo Hack, Fall Hacks 26</b>
-<span>for Moegotchi, a focus sidekick</span>
+<span class="big">Best Solo Hack, Fall Hacks 26</span>
+I designed and built <u>Moegotchi</u> on my own, a browser sidekick that keeps you on task.
 </a>
+</div>
 </div>
 </header>
 
 <main>
+<nav class="index" id="projects" aria-label="Projects">
+<div class="wrap">
+<ul>
+<li><a href="#moegotchi"><b>Moegotchi</b><span>Chrome extension that judges whether a page helps with your task</span></a></li>
+<li><a href="#uds"><b>Ultimate Dojo Showdown</b><span>Web app that runs one-on-one animation contests</span></a></li>
+<li><a href="#desire-path"><b>Desire Path</b><span>Running-route generator built around elevation</span></a></li>
+</ul>
+</div>
+</nav>
+
 <article class="project" id="moegotchi">
 <div class="wrap">
+<div class="side">
 <h2>Moegotchi</h2>
-<p class="tag">A Chrome extension that puts a pixel-art sidekick on every webpage. It judges whether the page helps with your task, and reacts in character.</p>
 <dl class="facts">
 <div><dt>Award</dt><dd>Best Solo Hack, Fall Hacks 26</dd></div>
 <div><dt>My role</dt><dd>Solo: design and build</dd></div>
 <div><dt>Stack</dt><dd>JavaScript, HTML/CSS, Chrome Manifest V3, Gemini API</dd></div>
 <div><dt>Code</dt><dd><a href="https://github.com/keithsetiadharma/moegotchi">Moegotchi on GitHub</a></dd></div>
 </dl>
-<ul class="moods" aria-label="How Kitty, one of the ten sidekicks, changes mood">
-<li><img src="sprites/kitty-happy.svg" alt="" width="112" height="112"><b>Happy</b>Affection 70 or more</li>
-<li><img src="sprites/kitty-neutral.svg" alt="" width="112" height="112"><b>Neutral</b>From 40 to 69</li>
-<li><img src="sprites/kitty-sad.svg" alt="" width="112" height="112"><b>Sad</b>Below 40</li>
-<li><img src="sprites/kitty-angry.svg" alt="" width="112" height="112"><b>Angry</b>Caught you slacking</li>
-</ul>
+</div>
+<div>
+<p class="tag">A Chrome extension that puts a pixel-art sidekick on every webpage. It judges whether the page helps with your task, and reacts in character.</p>
+<figure>
+<div class="verdicts">
+<img src="sprites/kitty-neutral.svg" alt="Kitty, a pixel-art cat and one of the ten sidekicks" width="104" height="104" loading="lazy">
+<dl>
+<div><dt>On YouTube, watching a lecture for your task</dt><dd>“...Not bad. Don’t get used to it.”</dd></div>
+<div><dt>On YouTube, watching something unrelated</dt><dd>“Really? Close that. I’m not watching. Much.”</dd></div>
+</dl>
+</div>
+<figcaption>Same site, different verdict. These are two of Kitty’s test lines.</figcaption>
+</figure>
 <div class="cols">
 <section>
 <h3>The problem</h3>
@@ -89,18 +108,79 @@
 </section>
 </div>
 </div>
+</div>
+</article>
+
+<article class="project" id="uds">
+<div class="wrap">
+<div class="side">
+<h2>Ultimate Dojo Showdown</h2>
+<dl class="facts">
+<div><dt>Course</dt><dd>CMPT 276 group project, fall 2026</dd></div>
+<div><dt>My role</dt><dd>Competitions and matchmaking, in a team of 5</dd></div>
+<div><dt>Stack</dt><dd>Java, Spring Boot, Thymeleaf, PostgreSQL</dd></div>
+<div><dt>Code</dt><dd><a href="https://github.com/ixtom/UDS">UDS on GitHub</a></dd></div>
+</dl>
+</div>
+<div>
+<p class="tag">A web app for one-on-one animation contests. Online animators are paired up, each animates their own character fighting the other’s, and users vote on who did it better.</p>
+<figure>
+<ol class="round">
+<li><b>Pair up</b>An admin drafts matchups, reshuffles if needed, then confirms them.</li>
+<li><b>Animate</b>Each animator makes and uploads their side of the duel.</li>
+<li><b>Vote</b>Videos go public and users vote in five categories.</li>
+<li><b>Finish</b>Points are added up. From round two on, the bottom half is out.</li>
+</ol>
+<figcaption>How one round runs</figcaption>
+</figure>
+<div class="cols">
+<section>
+<h3>The problem</h3>
+<p>Animators used to run these contests on dedicated websites that have since shut down. The community moved to Discord, where organizers do more by hand and duels get lost in chat.</p>
+</section>
+<section>
+<h3>What I built</h3>
+<ul>
+<li>Competition creation and the admin pages that run each round</li>
+<li>Random matchmaking that avoids rematches whenever it can</li>
+<li>The duel viewing page with embedded videos</li>
+<li>The leaderboard, round schedule, phases and eliminations</li>
+</ul>
+</section>
+<section>
+<h3>Making rounds hard to break</h3>
+<p>Each round moves through set phases, worked out from its dates. An admin can’t pair a round early, create its duels twice, or finish it before voting ends. Drafting matchups first means they can check the pairings before any duel exists.</p>
+</section>
+<section>
+<h3>Teamwork and tests</h3>
+<p>Accounts, Discord login, profiles, voting and image uploads were my teammates’ work. I also added 75 tests covering our first two iterations, which I generated with Claude Code and reviewed before merging.</p>
+</section>
+</div>
+</div>
+</div>
 </article>
 
 <article class="project" id="desire-path">
 <div class="wrap">
+<div class="side">
 <h2>Desire Path</h2>
-<p class="tag">A running-route generator built around elevation. Give it a starting point, a distance or time and an elevation range, and it suggests loops from easy to hard.</p>
 <dl class="facts">
 <div><dt>Event</dt><dd>StormHacks 2026, built in 2 days</dd></div>
 <div><dt>My role</dt><dd>Backend, in a team of 4</dd></div>
 <div><dt>Stack</dt><dd>Python, FastAPI, PostgreSQL, JWT; React front end by teammates</dd></div>
 <div><dt>Code</dt><dd><a href="https://github.com/parchedAlbumen/desirePath-">Desire Path on GitHub</a></dd></div>
 </dl>
+</div>
+<div>
+<p class="tag">A running-route generator built around elevation. Give it a starting point, a distance or time and an elevation range, and it suggests loops from easy to hard.</p>
+<figure>
+<ul class="loops">
+<li><svg viewBox="0 0 200 70" aria-hidden="true"><path d="M0 58C40 56 60 50 100 52S160 58 200 57V70H0Z" fill="#a9bbdf"/><path d="M0 58C40 56 60 50 100 52S160 58 200 57" fill="none" stroke="#12285f" stroke-width="3"/></svg><div><b>Easy Loop</b>Gentle paths</div></li>
+<li><svg viewBox="0 0 200 70" aria-hidden="true"><path d="M0 56C25 54 35 34 60 36S95 52 120 42S165 30 200 54V70H0Z" fill="#a9bbdf"/><path d="M0 56C25 54 35 34 60 36S95 52 120 42S165 30 200 54" fill="none" stroke="#12285f" stroke-width="3"/></svg><div><b>Steady Loop</b>Rolling paths</div></li>
+<li><svg viewBox="0 0 200 70" aria-hidden="true"><path d="M0 58C20 54 30 14 55 12S80 46 100 40S130 4 150 8S180 50 200 56V70H0Z" fill="#a9bbdf"/><path d="M0 58C20 54 30 14 55 12S80 46 100 40S130 4 150 8S180 50 200 56" fill="none" stroke="#12285f" stroke-width="3"/></svg><div><b>Hill Loop</b>Hilly paths</div></li>
+</ul>
+<figcaption>The three kinds of route it suggests. Elevation shapes are illustrative.</figcaption>
+</figure>
 <div class="cols">
 <section>
 <h3>What I built</h3>
@@ -116,13 +196,16 @@
 </section>
 </div>
 </div>
+</div>
 </article>
 
 <section class="more">
 <div class="wrap">
-<h3>Outside of code</h3>
+<h2>Outside of code</h2>
+<div>
 <p>I’ve tutored math and science one-on-one since May 2025, and run the livestream for St. Mary’s Parish in Vancouver as a volunteer since May 2021.</p>
 <p><a href="resume.html">Read my resume on the web</a></p>
+</div>
 </div>
 </section>
 </main>

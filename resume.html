@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Keith Setiadharma, resume</title>
 <meta name="description" content="Resume of Keith Setiadharma, Computing Science student at Simon Fraser University.">
-<link rel="icon" href="sprites/kitty-happy.svg">
+<link rel="icon" href="favicon.svg">
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#1c1724;font:16px/1.5 Arial,"Liberation Sans",Helvetica,sans-serif}
+body{margin:0;background:#fff;color:#12285f;font:16px/1.5 Arial,"Liberation Sans",Helvetica,sans-serif}
 main,nav{max-width:760px;margin:auto;padding:28px 20px}
 nav{padding-bottom:0;display:flex;gap:20px}
 a{color:inherit}
@@ -18,7 +18,7 @@ h2{font-size:18px;margin:22px 0 8px;padding-bottom:3px;border-bottom:1.5px solid
 h3{font-size:16px;margin:12px 0 0}
 h1+p a{white-space:nowrap}
 p,ul{margin:2px 0}ul{padding-left:1.2em}
-.m{color:#51485c}
+.m{color:#3d5796}
 @page{size:letter;margin:.6in .7in}
 @media print{nav{display:none}main{padding:0;max-width:none}body{font-size:10.5pt;line-height:1.4}h1{font-size:20pt}h1+p{font-size:9.3pt}h2{font-size:12.5pt;margin-top:13pt}h3{font-size:10.5pt;margin-top:8pt;break-after:avoid}}
 </style>
@@ -32,7 +32,7 @@ p,ul{margin:2px 0}ul{padding-left:1.2em}
 <p><b>Bachelor of Science in Computing Science</b>, Simon Fraser University, Burnaby, BC | Sept 2025 – Present</p>
 <h2>Technical Skills</h2>
 <ul>
-<li><b>Languages:</b> Python, C++, JavaScript, HTML/CSS; currently learning C and Assembly</li>
+<li><b>Languages:</b> Python, Java, C++, JavaScript, HTML/CSS; currently learning C and Assembly</li>
 <li><b>Tools / frameworks:</b> Chrome Extensions (Manifest V3), Gemini API, FastAPI, PostgreSQL, Spring Boot, OpenCV, Tesseract OCR, Git/GitHub</li>
 </ul>
 <h2>Technical Projects</h2>
@@ -42,6 +42,13 @@ p,ul{margin:2px 0}ul{padding-left:1.2em}
 <li>Designed and built a Chrome extension with a pixel-art sidekick that uses the Gemini API to judge whether each webpage fits the user’s current task, then reacts in character</li>
 <li>Used structured JSON output for page verdicts and added screenshots on video sites, where a title alone cannot tell a lecture from entertainment</li>
 <li>Worked around API rate limits with caching, a page-settle delay, and a lighter model for frequent checks</li>
+</ul>
+<h3>Ultimate Dojo Showdown – CMPT 276 course project</h3>
+<p class="m">Team of 5 | Java, Spring Boot, Thymeleaf, PostgreSQL | Fall 2026 | <a href="https://github.com/ixtom/UDS">Code</a></p>
+<ul>
+<li>Built competition creation, admin round controls, and the duel viewing page for a web app that runs one-on-one animation contests</li>
+<li>Implemented random matchmaking that avoids rematches where possible, with a draft step so admins can review pairings before duels are created</li>
+<li>Added the leaderboard, round scheduling, and end-of-round eliminations</li>
 </ul>
 <h3>Desire Path – StormHacks 2026</h3>
 <p class="m">Team of 4 | Python, FastAPI, PostgreSQL, REST API, JWT | Oct 2026</p>
