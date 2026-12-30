@@ -3,51 +3,57 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;background:var(--night)}
 body{margin:0;color:var(--ink);font:18px/1.5 "Source Serif 4",Georgia,serif;overflow-x:clip}
-h1,h2,p,ol,dl,dd{margin:0}
+h1,h2,h3,p,ol,dl,dd{margin:0}
 img{display:block}
 a{color:inherit;text-underline-offset:.16em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 button{font:inherit;color:inherit;border:0;border-radius:0;background:none;cursor:pointer}
 :focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px #000}
-.paper :focus-visible,.leaf :focus-visible{outline-color:var(--red);box-shadow:none}
+.paper :focus-visible,.book :focus-visible{outline-color:var(--red);box-shadow:none}
 [tabindex="-1"]:focus{outline:0;box-shadow:none}
 .skip{position:fixed;left:-999px;z-index:9}
 .skip:focus{left:16px;top:16px;background:var(--chalk);padding:10px 16px}
 
+/* Words you can press light up like gilt. No boxes. */
+.lit{color:#cfc8b8;font-weight:600;text-decoration:none;text-shadow:0 1px 3px #000,0 0 14px rgba(0,0,0,.8);transition:color .25s,text-shadow .25s}
+.lit:hover,.lit:focus-visible,.spot:hover span,.spot:focus-visible span,.lift:hover span,.lift:focus-visible span{color:#ffe7b3;text-shadow:0 1px 3px #000,0 0 10px rgba(255,205,120,.85),0 0 30px rgba(255,170,70,.55)}
+
 /* The room: always 16:10 and filling the window, so spots can sit on it in percent */
 .scene{position:fixed;top:0;left:50%;width:max(100vw,160vh);width:max(100vw,160svh);aspect-ratio:16/10;translate:-50% 0}
-.scene>img,.scene>picture>img{width:100%;height:100%}
-#room{transition:transform .8s cubic-bezier(.6,0,.2,1);transform-origin:26.4% 39.7%}
-#room.near{transform:scale(3.4)}
-.unlit{position:absolute;inset:0;opacity:0;transition:opacity .3s}
-.off .unlit{opacity:1}
-.portrait{position:absolute;left:68.16%;top:20.84%;width:6.46%;height:12.92%;object-fit:cover;display:grid;place-items:center;color:#b9ad99;font-size:15px;line-height:1.2;text-align:center}
-.off .portrait{opacity:.45}
+.scene>img,.scene>picture>img,.live,.motes,.fly{width:100%;height:100%}
+.live,.motes,.fly{position:absolute;inset:0;pointer-events:none}
+.live{opacity:0;transition:opacity .9s}
+.live.on{opacity:1}
+.fly{display:block;opacity:0;transition:opacity .3s}
+.fly.on{opacity:1}
+.portrait{position:absolute;left:68.16%;top:20.84%;width:6.46%;height:12.92%;object-fit:cover;display:grid;place-items:center;color:#b9ad99;font-size:max(15px,1vw);line-height:1.2;text-align:center}
 .spot{position:absolute;padding:0;display:flex;justify-content:center;align-items:flex-end;text-decoration:none}
-.spot span{flex:none;background:var(--chalk);color:var(--ink);padding:6px 13px 7px;font-size:17px;font-weight:600;line-height:1.3;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.6);translate:0 calc(100% + 12px)}
-.spot:hover span,.spot:focus-visible span{background:#fff}
+.spot span,.lift span{flex:none;color:#cfc8b8;font-size:clamp(19px,1.2vw,30px);font-weight:600;line-height:1.3;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 14px #000;transition:color .25s,text-shadow .25s,opacity .25s}
 .case{left:18.8%;top:8.1%;width:15.4%;height:40.6%}
+.case span{translate:0 1.7em;font-size:clamp(22px,1.4vw,34px)}
 .route{left:76.1%;top:21.4%;width:5.1%;height:6.8%}
-.lamp{left:58.2%;top:45.2%;width:4.9%;height:11.1%}
-.route span,.lamp span{opacity:0;pointer-events:none;transition:opacity .15s}
-.lamp span{align-self:flex-start;translate:0 calc(-100% - 8px)}
+.route span{translate:0 30px}
+.lamp{left:58.2%;top:45.2%;width:4.9%;height:11.1%;display:none}
+.lamp.on{display:flex}
+.route span,.lamp span{opacity:0;pointer-events:none}
+.lamp span{align-self:flex-start;translate:0 -32px}
 .route:hover span,.route:focus-visible span,.lamp:hover span,.lamp:focus-visible span{opacity:1}
-.dim{position:fixed;inset:0;background:var(--night);opacity:0;pointer-events:none}
+.flying :is(.spot,.portrait,.motes){visibility:hidden}
 
-/* The newspaper */
-.paper{position:relative;width:min(1180px,100vw - 72px);margin:calc(100vh - 268px) auto 64px;margin-top:calc(100svh - 268px);padding:26px 40px 34px;background:url(img/grain.png),var(--sheet);
---z:7px;-webkit-mask:conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) 0 0/var(--z) calc(var(--z)/2) repeat-x,linear-gradient(#000 0 0) 0 calc(var(--z)/2)/100% calc(100% - var(--z)/2) no-repeat;mask:conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) 0 0/var(--z) calc(var(--z)/2) repeat-x,linear-gradient(#000 0 0) 0 calc(var(--z)/2)/100% calc(100% - var(--z)/2) no-repeat}
+/* The newspaper. This is how it reads on a small screen and without JavaScript. */
+.paper{position:relative;width:min(1000px,100% - 72px);margin:24px auto 64px;padding:26px 40px 34px;background:url(img/grain.png),var(--sheet)}
+.lift,.putdown{display:none}
 .plate{display:grid;grid-template-columns:156px 1fr 156px;gap:18px;align-items:center;text-align:center;padding-bottom:14px}
-h1{grid-area:1/2;font:400 clamp(44px,7.4vw,96px)/.95 "Manufacturing Consent","Times New Roman",serif;white-space:nowrap}
-.ear{font-size:16px;line-height:1.3;border:1px solid var(--ink);padding:9px 10px 10px}
-.won{grid-area:1/1;padding:0;background:var(--ink);color:var(--sheet)}
-.won a{display:block;padding:9px 8px 10px;text-decoration:none}
-.won a:hover{text-decoration:underline}
+h1{grid-area:1/2;font:400 clamp(40px,6.2vw,64px)/.95 "Manufacturing Consent","Times New Roman",serif;white-space:nowrap}
+.ear{font-size:16px;line-height:1.3}
+.won{grid-area:1/1}
+.won a{display:block;text-decoration:none}
 .won b{display:block;font:700 22px/1.1 var(--head)}
 nav{display:flex;border-block:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:2px;margin-inline:3px}
 nav a{flex:1;min-height:44px;display:grid;place-items:center;font-weight:600;text-decoration:none}
 nav a+a{border-left:1px solid var(--ink)}
-nav a:hover{background:var(--ink);color:var(--sheet)}
+.paper a:hover,.paper a:focus-visible,.paper a:hover b,.book a:hover{color:#6b4706;text-shadow:0 0 9px #ffe2a0,0 0 18px #ffd27a}
+.paper a,.paper b{transition:color .25s,text-shadow .25s}
 .banner{font:700 clamp(34px,4.2vw,54px)/1 var(--head);letter-spacing:-.012em;text-align:center;padding:20px 0 18px;text-wrap:balance}
 .lead{display:grid;grid-template-columns:minmax(200px,3fr) 8fr;gap:0 36px;border-top:1px solid var(--ink);padding-top:22px}
 .photo{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
@@ -60,48 +66,42 @@ img.photo{filter:grayscale(1)}
 .index b{font:700 clamp(32px,3.9vw,50px)/1 var(--head);letter-spacing:-.01em}
 .index i{border-bottom:3px dotted var(--ink);translate:0 -5px}
 .index span{grid-column:1/-1;color:var(--soft)}
-.index a:hover b{color:var(--red)}
 .stories{display:grid;grid-template-columns:1fr 1fr;border-top:3px solid var(--ink);margin-top:26px;padding-top:24px}
 .stories a{text-decoration:none;padding-right:20px}
 .stories a+a{border-left:1px solid var(--ink);padding:0 0 0 20px}
 .stories img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--ink);filter:grayscale(1) contrast(1.05);mix-blend-mode:multiply}
 .stories img[src*=map]{filter:none}
 .stories h2{font:700 clamp(26px,2.7vw,34px)/1.06 var(--head);text-wrap:balance;margin-top:14px}
-.stories a:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}
 .hire{border-top:1px solid var(--ink);margin-top:28px;padding-top:20px;text-align:center;font:600 28px/1.2 var(--head)}
 .hire a{overflow-wrap:anywhere}
 
-/* Books: on a wide screen the text sits on a picture of a real open book, and scales with it */
-.book{--w:min(1300px,94vw,138vh);position:relative;margin:0 auto;color:var(--ink);font-size:18px}
-.book h2{font:700 3.4em/.98 var(--head);letter-spacing:-.01em;color:var(--c)}
-.board,.leaf{display:flex;flex-direction:column;gap:1em}
-.book p,.book dd{text-wrap:pretty}
+/* Books, as they read on a small screen: straight down one long page with the cover showing at the side */
+.book{position:relative;color:var(--ink);width:min(680px,100%);margin:0 auto;border-left:14px solid var(--c);background:linear-gradient(90deg,rgba(60,45,25,.38),rgba(60,45,25,.10) 16px,transparent 46px),url(img/grain.png),var(--leaf);padding:30px 34px 30px 38px;font-size:18px}
+.book h2{font:700 3.3em/.98 var(--head);letter-spacing:-.01em;color:var(--c)}
+.book h3{font:700 1.95em/1.05 var(--head);color:var(--c)}
+.book :is(p,dd,li){text-wrap:pretty}
 .nb{white-space:nowrap}
-.board>p{font-size:1.2em;line-height:1.4}
-.board dl{border-top:1px solid;padding-top:1em;margin-top:auto}
-.board dt{font-size:.9em;color:var(--soft)}
-.board dd{font-weight:600;line-height:1.35}
-.board dd+dt{margin-top:.6em}
-.leaf img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--ink)}
-.leaf .ink{mix-blend-mode:multiply}
-.turn{display:flex;flex-wrap:wrap;gap:.6em;margin-top:auto}
-.turn>*{display:flex;align-items:center;min-height:44px;padding:.45em 1em;border:1px solid var(--ink);font-weight:600;text-decoration:none;line-height:1.45}
-.turn>*:hover,.shut{background:var(--ink);color:var(--leaf)}
-.shut:hover{background:#000}
-@media(min-width:1000px) and (min-height:600px){
-.book{width:var(--w);aspect-ratio:3/2;font-size:calc(var(--w)*.016);background:var(--open) center/100% 100% no-repeat;filter:drop-shadow(0 26px 34px rgba(0,0,0,.75))}
-.board,.leaf{position:absolute;top:8.5%;bottom:8.5%}
-.board{left:8.8%;width:35.4%}
-.leaf{left:55%;width:36.2%}
-}
-/* On a small screen, a single page with the cover showing down the side */
-@media(max-width:999px),(max-height:599px){
-.book{width:min(680px,100%);border-left:14px solid var(--c);background:linear-gradient(90deg,rgba(60,45,25,.38),rgba(60,45,25,.10) 16px,transparent 46px),url(img/grain.png),var(--leaf);padding:34px 34px 30px 38px;
-box-shadow:3px 0 0 -1px #b9ae95,5px 0 0 -1px #e3dccb,7px 0 0 -1px #aba087,9px 0 0 -1px #ded6c3,11px 0 0 -1px #9f947b}
-.board dl{margin-top:4px}
-.leaf{margin-top:26px}.leaf .turn{margin-top:10px}
-}
-.js #pages,html:not(.js) :is(.turn .shut,.lamp){display:none}
+.page{display:flex;flex-direction:column;gap:.85em}
+.page+.page{margin-top:1.9em}
+.page>div{display:flex;flex-direction:column;gap:.3em}
+.page>div+div{margin-top:1.1em}
+.big{font-size:1.18em;line-height:1.4}
+.book dl{border-top:1px solid;padding-top:.9em}
+.book dt{font-size:.9em;color:var(--soft)}
+.book dd{font-weight:600;line-height:1.35}
+.book dd+dt{margin-top:.6em}
+.book ul{margin:0;padding-left:1.1em}.book li+li{margin-top:.5em}
+.toc{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:.28em 0;text-decoration:none;font-size:1.15em;border-top:1px solid rgba(28,27,25,.25)}
+.page img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--ink)}
+.duo{flex-direction:row;justify-content:center;gap:7%}
+.duo img{width:43%;aspect-ratio:640/1386;border-radius:.7em}
+.turn{display:flex;gap:1.4em;margin-top:1.8em}
+.turn button{min-height:44px;padding:0}
+.book .lit{color:var(--soft);text-shadow:none}
+.book .lit:is(:hover,:focus-visible){color:#6b4706;text-shadow:0 0 9px #ffe2a0,0 0 18px #ffd27a}
+.prev,.next,.book canvas,.cover,html:not(.js) .turn{display:none}
+.js #pages{display:none}
 html:not(.js) #pages{position:relative;padding:0 36px 64px;display:grid;gap:40px}
 
 /* Shelf close-up and open book sit in dialogs */
@@ -115,29 +115,87 @@ dialog[open]{animation:in .4s both}
 .spines img.on{visibility:visible}
 .spines a{position:absolute;z-index:2;container-type:size;color:#e8dfca;text-shadow:0 1px 2px rgba(0,0,0,.5);text-decoration:none;display:grid;place-items:center}
 .spines a:focus-visible{outline-offset:-4px}
+.spines a:is(:hover,:focus-visible){color:#ffe7b3;text-shadow:0 0 8px rgba(255,205,120,.9),0 0 20px rgba(255,170,70,.6)}
+.spines a{transition:color .25s,text-shadow .25s}
 .spines span{writing-mode:vertical-rl;white-space:nowrap;font:600 50cqw/1 var(--head);letter-spacing:.015em;pointer-events:none;translate:0 var(--shift,0)}
-.note{position:absolute;z-index:3;left:48.5%;top:31%;width:23.5%;height:40%;pointer-events:none;color:var(--chalk);display:flex;flex-direction:column;justify-content:center;font-size:clamp(16px,1.25vw,22px);line-height:1.4}
+.note{position:absolute;z-index:3;left:51.5%;top:31%;width:23.5%;height:40%;pointer-events:none;color:var(--chalk);display:flex;flex-direction:column;justify-content:center;font-size:clamp(16px,1.25vw,22px);line-height:1.4}
 .note b{font:600 clamp(27px,2.5vw,44px)/1.05 var(--head);margin-bottom:.25em}
-.back{position:absolute;left:24px;top:24px;background:var(--chalk);color:var(--ink);min-height:46px;padding:9px 18px;font-weight:600}
-.back:hover{background:#fff}
-.read{background:rgba(8,7,10,.88);overflow:auto;overscroll-behavior:contain}
+.back{position:absolute;left:28px;top:20px;min-height:46px;padding:0;font-size:19px}
+.read{background:rgba(8,7,10,.8);overflow:auto;overscroll-behavior:contain}
 .read[open]{display:grid;place-items:center;padding:2vh 20px}
 html:has(dialog[open]){overflow:hidden}
 
-@media(max-width:1000px){
-.plate{grid-template-columns:128px 1fr 128px;gap:10px}
-.ear,.won a{font-size:15px;padding:7px 6px 8px}.won{padding:0}
-.won b{font-size:20px}
-.paper{padding-inline:26px}
+
+/* ---- The full study, on a screen with room for it ---- */
+@media (min-width:1000px) and (min-height:560px){
+html.js{overflow:hidden}
+/* The paper floats: "low" waits at the bottom, "up" is held to read, "away" is put down */
+.js .hold{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none;perspective:1500px;perspective-origin:50% 40%;--pw:max(900px,min(1440px,94vw,119vh))}
+.js.up .hold{overflow:auto;pointer-events:auto}
+.js .float{width:var(--pw);position:absolute;left:50%;top:max(50%,calc(var(--pw)*.41));margin-left:calc(var(--pw)/-2);margin-top:calc(var(--pw)*-.409);transform-style:preserve-3d;transition:transform .85s cubic-bezier(.3,.9,.3,1)}
+.js .paper{width:100%;aspect-ratio:.66/.54;margin:0;padding:5.2% 6.6% 4.6%;font-size:calc(var(--pw)*.0155);background:url(img/paper.webp) center/100% 100% no-repeat;display:flex;flex-direction:column;filter:drop-shadow(0 24px 30px rgba(0,0,0,.6))}
+.js .float{transform:translate3d(0,calc(50vh - var(--pw)*.085),0) rotateX(54deg) rotateZ(-2.5deg) scale(.38)}
+.js.up .float{transform:none}
+.js.away .float{transform:translate3d(-6vw,85vh,0) rotateX(74deg) rotateZ(-9deg) scale(.5);transition:transform .6s cubic-bezier(.6,0,.9,.5)}
+.js.low .paper{filter:brightness(.8) sepia(.18) drop-shadow(0 40px 40px rgba(0,0,0,.75));animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-22px) rotateZ(.5deg)}}
+.js.low .lift{display:block;pointer-events:auto;position:absolute;z-index:3;left:50%;bottom:0;width:min(440px,40vw);height:calc(34vh - 50px);margin-left:max(-220px,-20vw);padding:0}
+.js.low .lift span{position:absolute;left:0;right:0;top:0}
+.js.low .lift:hover~.float{transform:translate3d(0,calc(50vh - var(--pw)*.115),0) rotateX(46deg) rotateZ(-1deg) scale(.41);transition-duration:.5s}
+.js.up .putdown{display:block;position:fixed;z-index:1;right:28px;top:20px;min-height:46px;padding:0;font-size:19px}
+.js.up .dim{opacity:.5}
+.dim{transition:opacity .6s}
+.plate{grid-template-columns:9.4em 1fr 9.4em;padding-bottom:.7em}
+.paper h1{font-size:4.95em}
+.ear{font-size:1em}
+.won b{font-size:1.4em}
+.paper nav{margin:0}
+.paper nav a{min-height:2.5em}
+.banner{font-size:3.15em;padding:.36em 0 .34em}
+.lead{grid-template-columns:27% 1fr;gap:0 4%;padding-top:1.2em;flex:1}
+.index h2{font-size:1.4em;padding-bottom:.5em}
+.index a{padding:.4em 0 .6em}
+.index b{font-size:2.6em}
+.stories{display:none}
+.hire{margin-top:1.1em;padding-top:.75em;font-size:1.5em}
+
+/* An open book. The canvas is a picture of a real one; the pages are laid over it. */
+.read[open]{padding:0;overflow:hidden}
+.read .book{--w:min(2100px,124vw,186vh);width:var(--w);aspect-ratio:3/2;position:absolute;left:50%;top:50%;margin:calc(var(--w)/-3) 0 0 calc(var(--w)/-2);padding:0;border:0;background:none;font-size:calc(var(--w)*.0143)}
+.book canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.read .page{position:absolute;margin:0;top:13%;height:74%;width:35.2%;left:50%;padding:3% 3.4% 5.2% 3%;transform-origin:0 0;backface-visibility:hidden}
+.read .page:nth-of-type(odd){left:14.8%;padding:3% 3% 5.2% 3.4%}
+.read .page{font-size:1.09em}
+.read .page[hidden]{display:none}
+.read .page:nth-of-type(odd)>dl:last-child{margin-top:auto}
+.read .title{justify-content:center;text-align:center;align-items:center}
+.read .title h2{font-size:3.5em}
+.read .duo{align-items:center}
+.read .duo img{width:45%;height:auto}
+.cover[hidden]{display:none!important}
+.cover{position:absolute;left:50%;top:9.7%;width:39.8%;height:80.6%;transform-origin:0 0;display:grid;place-items:center;text-align:center;color:#d2b47a;font:600 4.2em/1.1 var(--head);padding:0 5% 6% 9%;text-shadow:0 1px 1px rgba(0,0,0,.6);pointer-events:none}
+.ency .cover{font-size:3.1em}
+.read .turn{position:absolute;z-index:4;margin:0;left:18.2%;right:17.8%;top:81%;height:2.6em;align-items:center;transition:opacity .25s}
+.read .turn button{min-height:2.6em}
+.read .next{display:block;margin-left:auto}
+.read .prev{display:block}
+.read .turn [disabled]{visibility:hidden}
+.read .busy .turn{opacity:0;pointer-events:none}
+.spines [data-key=st] span{font-size:36cqw}
+.shelf .scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 70% at 42% 30%,rgba(255,170,80,.16),transparent 70%);mix-blend-mode:screen;animation:flick 5s linear infinite}
+@keyframes flick{0%,100%{opacity:.55}7%{opacity:.8}13%{opacity:.5}24%{opacity:.95}31%{opacity:.65}43%{opacity:.85}52%{opacity:.45}61%{opacity:.9}74%{opacity:.6}82%{opacity:1}91%{opacity:.7}}
 }
+/* Room above the paper for "Put the paper down" where the sides are too narrow */
+@media(min-width:1000px) and (min-height:560px) and (max-width:1260px){.js.up .float{top:max(50%,calc(var(--pw)*.41 + 56px))}}
 /* Tall windows: slide the room over so the bookcase stays in view */
 @media(max-aspect-ratio:12/10){#room{left:0;translate:-15% 0}}
+/* Anything smaller gets the newspaper alone */
+@media(max-width:999px),(max-height:559px){#room,.dim,.shelf{display:none!important}html,body{background:var(--sheet)}.paper{width:min(1000px,100%);margin:0 auto}.read{background:var(--leaf)}.read[open]{padding:0}}
 
 /* Phones get the newspaper alone */
 @media(max-width:759px){
 html{background:var(--sheet)}
-#room,.dim,.shelf{display:none!important}
-.paper{width:100%;margin:0;padding:16px 16px 34px;mask:none;-webkit-mask:none;display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);gap:0 14px}
+.paper{width:100%;margin:0;padding:16px 16px 34px;display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);gap:0 14px}
 .paper>*{grid-column:1/-1}
 .plate,.lead{display:contents}
 h1{grid-area:1/1/auto/-1;font-size:clamp(36px,12.4vw,84px);text-align:center;padding-bottom:12px}
@@ -145,18 +203,17 @@ nav{grid-row:2;display:grid;grid-template-columns:repeat(3,1fr)}
 nav a+a{border-left:0}nav a:not(:nth-child(3n+1)){border-left:1px solid var(--ink)}nav a:nth-child(n+4){border-top:1px solid var(--ink)}
 .banner{grid-row:3;font-size:clamp(34px,10.4vw,64px);line-height:1.05;padding:18px 0 16px}
 .photo{grid-area:4/1/6/2}
-.ear{font-size:17px;grid-column:2;grid-row:5;display:grid;align-items:center;margin-top:10px;padding:10px 12px}
-.won{grid-row:4;margin:0;padding:0}.won a{font-size:17px;padding:12px}.won b{font-size:27px;margin-bottom:4px}
+.ear{font-size:17px;grid-column:2;grid-row:5;align-self:start;margin-top:12px}
+.won{grid-row:4;align-self:end;margin:0}.won a{font-size:17px}.won b{font-size:27px;margin-bottom:4px}
 .index{grid-column:1/-1;border-top:3px solid var(--ink);margin-top:20px;padding-top:14px}
 .index b{font-size:32px}.index i{translate:0 -4px;border-width:2px}
 .stories{display:block;margin-top:0;padding-top:20px}
 .stories a,.stories a+a{display:block;padding:0;border:0}.stories a+a{margin-top:26px}
 .stories h2{font-size:28px;margin-top:10px}
 .hire{font-size:25px}.hire a{display:block;font-size:23px}
-.read{background:var(--leaf)}.read[open]{display:block;padding:0}
-.book{width:100%;min-height:100%;box-shadow:none;border-left-width:9px;padding:24px 18px 28px 22px;display:flex;flex-direction:column}
-.leaf{flex:1}
+.read[open]{display:block}
+.book{min-height:100%;border-left-width:9px;padding:24px 18px 28px 22px}
 html:not(.js) #pages{padding:0;gap:0}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#room,.unlit,.spot span{transition:none}dialog[open]{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{#room,.dim,.turn{display:none}.paper{margin:0;width:100%}}

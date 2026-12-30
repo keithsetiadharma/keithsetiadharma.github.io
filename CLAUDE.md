@@ -70,13 +70,17 @@ The photo is still a dashed placeholder frame. A comment above it in `index.html
 
 A second front end with the same facts. The plain site stays the home page and the plain list of projects.
 
-- Desktop: a rendered room, with a newspaper that scrolls up over it and works as the menu. The bookcase opens a close-up of the shelf, where books slide out and open. The desk lamp switches off.
-- Phones (under 760px): only the newspaper. They must never download the room pictures.
-- `study/index.html` holds all the text, so it works without JavaScript. `study.js` adds the shelf, the books and the lamp. Raise `?v=N` on `study.css` and `study.js` when they change.
-- The look: moonlit dark wood and black leather, grey newsprint, blackletter only for Keith's name. One chair. No yellow. Moegotchi art appears only for the Moegotchi project.
-- The pictures are renders of an original 3D scene, which isn't in this repo. Positions in `study.css` (`.case`, `.route`, `.lamp`, `.portrait`) and in `PLACE` in `study.js` are percentages of those pictures, so they must change if the camera does.
-- An opened book is text over a render of a real open book (`img/open-*.webp`), sized with the picture. Under 1000px wide or 600px tall it becomes a single page. Keep the text short enough to fit both pages.
-- To add a book: an `<article class="book">` in `#pages` with its own open-book picture, a line in the contents list and a link in `#spines` with four pull-out pictures.
+- Laptop and up (1000 x 560 or larger): a rendered room with candles, moonbeams and motes. A small newspaper floats at the bottom and is picked up to read. "Projects" puts it down and flies the camera to the bookshelf, where books slide out, open, and turn their pages. The resume is a book too, "An Encyclopedia of Keith", with the PDF link on its first page.
+- Anything smaller: only the newspaper, and books read straight down. Phones must never download the room pictures or films.
+- `study/index.html` holds all the text, so it works without JavaScript. `study.js` adds everything that moves. Raise `?v=N` on `study.css` and `study.js` when they change.
+- The look: moonlit dark wood, candlelight, black leather, grey newsprint, blackletter only for Keith's name. One chair. Moegotchi art appears only for the Moegotchi project.
+- Words you can press have no box. They light up like gilt when you point at them (`.lit`).
+- The pictures are renders of an original 3D scene, which isn't in this repo. Positions in `study.css` (`.case`, `.route`, `.lamp`, `.portrait`) and in `PLACE`, `COVER`, `LEAF` and `FLAMES` in `study.js` come from that scene, so they must change if the camera does.
+- The living room is WebGL without a library. Each light was rendered alone (`img/light-*.webp`) and `study.js` adds them up, so each can flicker. `room-*` is the still picture shown first, and kept if WebGL is missing.
+- `img/fly` and `img/back` (.webm, .mp4) are the flight to the shelf and back.
+- A book is `<article class="book">` in `#pages`: one `<section class="page">` for each page, two to a spread. `data-key` names its pictures: `open-KEY`, `KEY-00` to `KEY-11` for the cover opening, `KEY1` to `KEY4` for sliding out of the shelf. All books share `turn-*`. A new book also needs a line in the contents list and a link in `#spines`.
+- Keep each page short enough to fit above the buttons at 1000 x 560.
+- Under `prefers-reduced-motion` nothing flickers, floats, flies or turns.
 - `img/moegotchi.webp` is the real extension in its mock mode, on a made-up video page.
 - When a fact changes on the plain site, change it here too.
 

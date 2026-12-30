@@ -19,28 +19,33 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manufacturing+Consent&text=Keith%20Setiadharma&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:wght@600..700&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap">
-<link rel="stylesheet" href="study.css?v=2">
+<link rel="stylesheet" href="study.css?v=3">
 </head>
 <body>
 <a class="skip" href="#front">Skip to the front page</a>
 
-<!-- The room. Phones don't show it, and the empty source stops them downloading it. -->
+<!-- The room. Small screens don't show it, and the empty source stops them downloading it.
+     study.js paints a live version over this picture, with flickering light. -->
 <section class="scene" id="room" aria-label="The study">
 <picture>
-<source media="(max-width:759px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
-<source type="image/avif" sizes="max(100vw,160vh)" srcset="img/room-1280.avif 1280w,img/room-1920.avif 1920w,img/room-2560.avif 2560w">
-<img src="img/room-1920.webp" sizes="max(100vw,160vh)" srcset="img/room-1280.webp 1280w,img/room-1920.webp 1920w,img/room-2560.webp 2560w" alt="A dark study at night, with a desk under a tall arched window, one leather chair and shelves of books" width="2560" height="1600" fetchpriority="high">
+<source media="(max-width:999px),(max-height:559px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+<source type="image/avif" sizes="max(100vw,160vh)" srcset="img/room-1280.avif 1280w,img/room-2048.avif 2048w">
+<img src="img/room-2048.webp" sizes="max(100vw,160vh)" srcset="img/room-1280.webp 1280w,img/room-2048.webp 2048w" alt="A dark study at night, lit by candles, with moonlight falling through a tall arched window onto a desk, one leather chair and shelves of books" width="2048" height="1280" fetchpriority="high">
 </picture>
-<img class="unlit" id="unlit" alt="" width="2560" height="1600">
+<canvas class="live" id="live" aria-hidden="true"></canvas>
 <!-- Photo: replace this span with
      <img class="portrait" src="../images/photo.jpg" alt="" width="800" height="1000"> -->
 <span class="portrait" aria-hidden="true">Photo of me</span>
-<a class="spot case" id="case" href="#projects"><span>Browse my projects</span></a>
+<canvas class="motes" id="motes" aria-hidden="true"></canvas>
+<a class="spot case" href="#projects"><span>Projects</span></a>
 <a class="spot route" href="#desire-path"><span>Desire Path</span></a>
 <button class="spot lamp" id="lamp" type="button" aria-pressed="true" aria-label="Desk lamp"><span>Lamp</span></button>
+<video class="fly" id="fly" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
 </section>
-<div class="dim" id="dim"></div>
 
+<div class="hold" id="hold">
+<button class="lift" id="lift" type="button"><span>Read the front page</span></button>
+<div class="float">
 <main class="paper" id="front">
 <header class="plate">
 <h1>Keith Setiadharma</h1>
@@ -49,7 +54,7 @@
 </header>
 <nav aria-label="Main">
 <a href="#projects">Projects</a>
-<a href="../resume.pdf">Resume</a>
+<a href="#resume">Resume</a>
 <a href="mailto:keithsetiadharma@gmail.com">Email</a>
 <a href="https://github.com/keithsetiadharma">GitHub</a>
 <a href="https://www.linkedin.com/in/keith-setiadharma">LinkedIn</a>
@@ -66,7 +71,7 @@
 <ol>
 <li><a href="#moegotchi"><b>Moegotchi</b><i></i><b>2</b><span>A browser sidekick that keeps you on task</span></a></li>
 <li><a href="#desire-path"><b>Desire Path</b><i></i><b>3</b><span>Running routes built around elevation</span></a></li>
-<li><a href="../resume.pdf"><b>Resume</b><i></i><b>4</b><span>One page, PDF</span></a></li>
+<li><a href="#resume"><b>Resume</b><i></i><b>4</b><span>An encyclopedia of me, with the one-page PDF</span></a></li>
 </ol>
 </section>
 </div>
@@ -78,45 +83,111 @@
 
 <p class="hire">Hiring for Summer 2027? <a href="mailto:keithsetiadharma@gmail.com">keithsetiadharma@gmail.com</a></p>
 </main>
+</div>
+</div>
+<button class="lit putdown" id="putdown" type="button">Put the paper down</button>
 
-<!-- The two books. study.js opens them over the page; without it they sit here as plain sections. -->
+<!-- The books. Each .page is one page; on a wide screen study.js shows two at a time on an open book
+     and turns between them. On a small screen, or without JavaScript, they read straight down. -->
 <div id="pages">
-<article class="book" id="moegotchi" aria-labelledby="t-moe" style="--c:#1d3160;--open:url(img/open-moe.webp)">
-<div class="board">
+<article class="book" id="moegotchi" data-key="moe" aria-labelledby="t-moe" style="--c:#1d3160">
+<section class="page">
 <h2 id="t-moe" tabindex="-1">Moegotchi</h2>
-<p>A Chrome extension with a <span class="nb">pixel-art</span> sidekick that judges whether a page helps with your task, and reacts in character.</p>
+<p class="big">A Chrome extension with a <span class="nb">pixel-art</span> sidekick that judges whether a page helps with your task, and reacts in character.</p>
 <dl>
 <dt>Award</dt><dd>Best Solo Hack, Fall Hacks 26</dd>
 <dt>Role</dt><dd>Solo, with Claude Code as an assistant</dd>
+</dl>
+</section>
+<section class="page">
+<img src="img/moegotchi.webp" alt="Moegotchi’s cat scolding someone for watching a cat video, and counting down to closing the tab" width="1200" height="750" loading="lazy">
+<h3>Why I made it</h3>
+<p>Blockers ban all of YouTube, even when you’re watching a lecture.</p>
+</section>
+<section class="page">
+<h3>How it decides</h3>
+<p>Gemini reads each page against your current task and sends back its verdict as structured JSON.</p>
+<p>On video sites it gets a screenshot too, because a title alone can’t tell a lecture from entertainment.</p>
+</section>
+<section class="page">
+<h3>The hardest part</h3>
+<p>The free API’s daily limit. Caching, a short wait for the page to settle and a lighter model keep each check cheap.</p>
+<dl>
 <dt>Stack</dt><dd>JavaScript, Chrome Manifest V3, Gemini API</dd>
 <dt>Code</dt><dd><a href="https://github.com/keithsetiadharma/moegotchi">Moegotchi on GitHub</a></dd>
 </dl>
-</div>
-<div class="leaf">
-<img src="img/moegotchi.webp" alt="Moegotchi’s cat scolding someone for watching a cat video, and counting down to closing the tab" width="1200" height="750" loading="lazy">
-<p><b>Why:</b> blockers ban all of YouTube, even when you’re watching a lecture.</p>
-<p><b>Hardest part:</b> the free API’s daily limit. Caching and a lighter model keep each check cheap.</p>
-<div class="turn"><button type="button" class="shut">Close</button><a href="#desire-path">Next: Desire Path</a></div>
-</div>
+</section>
+<div class="turn"><button type="button" class="shut lit">Close</button><button type="button" class="prev lit">Turn back</button><button type="button" class="next lit">Turn the page</button></div>
 </article>
 
-<article class="book" id="desire-path" aria-labelledby="t-dp" style="--c:#1b4b45;--open:url(img/open-dp.webp)">
-<div class="board">
+<article class="book" id="desire-path" data-key="dp" aria-labelledby="t-dp" style="--c:#1b4b45">
+<section class="page">
 <h2 id="t-dp" tabindex="-1">Desire Path</h2>
-<p>A running-route generator built around elevation. It suggests loops from easy to hard that fit your distance or time.</p>
+<p class="big">A running-route generator built around elevation. It suggests loops from easy to hard that fit your distance or time.</p>
 <dl>
 <dt>Event</dt><dd>StormHacks 2026, built in 2 days</dd>
 <dt>Role</dt><dd>Backend, in a team of 4</dd>
+</dl>
+</section>
+<section class="page duo">
+<img src="../images/desire-path-routes.webp" alt="Three suggested routes: easy, medium and hard" width="640" height="1386" loading="lazy">
+<img src="../images/desire-path-run.webp" alt="A run in progress, with a map, time, pace and elevation" width="640" height="1386" loading="lazy">
+</section>
+<section class="page">
+<h3>What I built</h3>
+<ul>
+<li>Login, and saved routes only their owner can open</li>
+<li>Calorie estimates and run-history stats</li>
+<li>Rate limits for the API</li>
+</ul>
+</section>
+<section class="page">
+<h3>How we worked</h3>
+<p>I worked with 3 teammates through feature branches and pull requests.</p>
+<dl>
 <dt>Stack</dt><dd>Python, FastAPI, PostgreSQL</dd>
 <dt>Code</dt><dd><a href="https://github.com/parchedAlbumen/desirePath-">Desire Path on GitHub</a></dd>
 </dl>
-</div>
-<div class="leaf">
-<!-- Screenshot: replace the drawing's src with ../images/desire-path.jpg and update its alt text -->
-<img class="ink" src="img/map-ink.png" alt="Drawing of a running loop across contour lines" width="1200" height="750" loading="lazy">
-<p><b>What I built:</b> login, private saved routes, rate limits, calorie estimates and run stats.</p>
-<div class="turn"><button type="button" class="shut">Close</button><a href="#moegotchi">Next: Moegotchi</a></div>
-</div>
+</section>
+<div class="turn"><button type="button" class="shut lit">Close</button><button type="button" class="prev lit">Turn back</button><button type="button" class="next lit">Turn the page</button></div>
+</article>
+
+<article class="book ency" id="resume" data-key="st" aria-labelledby="t-st" style="--c:#6a1c25">
+<section class="page title">
+<h2 id="t-st" tabindex="-1">An Encyclopedia of Keith</h2>
+<p class="big">My resume, from A to Z.</p>
+<p class="big"><a href="../resume.pdf">Open the one-page resume (PDF)</a></p>
+</section>
+<section class="page">
+<h3>Contents</h3>
+<ol class="toc">
+<li><a href="#e-coop" data-spread="1">Co-op</a></li>
+<li><a href="#e-desire" data-spread="1">Desire Path</a></li>
+<li><a href="#e-education" data-spread="1">Education</a></li>
+<li><a href="#e-languages" data-spread="1">Languages</a></li>
+<li><a href="#e-moegotchi" data-spread="2">Moegotchi</a></li>
+<li><a href="#e-tools" data-spread="2">Tools</a></li>
+<li><a href="#e-tutoring" data-spread="2">Tutoring</a></li>
+<li><a href="#e-video" data-spread="2">Videography</a></li>
+</ol>
+</section>
+<section class="page">
+<div id="e-coop"><h3>Co-op</h3><p>What I’m looking for: a software co-op for Summer 2027.</p></div>
+<div id="e-desire"><h3>Desire Path</h3><p>Running routes built around elevation. StormHacks 2026, in a team of 4. I worked on the backend. <a href="#desire-path">See its own book</a></p></div>
+</section>
+<section class="page">
+<div id="e-education"><h3>Education</h3><p>Bachelor of Science in Computing Science, Simon Fraser University. September 2025 to present.</p></div>
+<div id="e-languages"><h3>Languages</h3><p>Python, C++, JavaScript, HTML and CSS. Learning C and Assembly.</p></div>
+</section>
+<section class="page">
+<div id="e-moegotchi"><h3>Moegotchi</h3><p>A browser sidekick that keeps you on task. Best Solo Hack, Fall Hacks 26. <a href="#moegotchi">See its own book</a></p></div>
+<div id="e-tools"><h3>Tools</h3><p>Chrome Extensions, Gemini API, FastAPI, PostgreSQL, Spring Boot, OpenCV, Tesseract OCR and Git.</p></div>
+</section>
+<section class="page">
+<div id="e-tutoring"><h3>Tutoring</h3><p>I teach math and science one-on-one. May 2025 to present.</p></div>
+<div id="e-video"><h3>Videography</h3><p>I run the weekly livestream on my own as a volunteer at St. Mary’s Parish, Vancouver. May 2021 to present.</p></div>
+</section>
+<div class="turn"><button type="button" class="shut lit">Close</button><button type="button" class="prev lit">Turn back</button><button type="button" class="next lit">Turn the page</button></div>
 </article>
 </div>
 
@@ -127,14 +198,15 @@
 <div class="spines" id="spines">
 <a href="#moegotchi" data-key="moe" style="--shift:4.7cqh" data-note="A browser sidekick that keeps you on task. Best Solo Hack, Fall Hacks 26."><span>Moegotchi</span></a>
 <a href="#desire-path" data-key="dp" style="--shift:-5.1cqh" data-note="Running routes built around elevation. StormHacks 2026, in a team of 4."><span>Desire Path</span></a>
-<a href="../resume.pdf" data-key="st" data-note="One page. Opens as a PDF."><span>Resume</span></a>
+<a href="#resume" data-key="st" data-note="My resume as an encyclopedia, with the PDF on its first page."><span>Encyclopedia of Keith</span></a>
 </div>
+<canvas class="motes" id="dust" aria-hidden="true"></canvas>
 <p class="note" id="note" aria-hidden="true"></p>
 </div>
-<button type="button" class="back" id="back">Back to the study</button>
+<button type="button" class="back lit" id="back">Back to the study</button>
 </dialog>
 <dialog class="read" id="read"></dialog>
 
-<script src="study.js?v=2" defer></script>
+<script src="study.js?v=3" defer></script>
 </body>
 </html>
