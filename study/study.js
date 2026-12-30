@@ -134,7 +134,11 @@ async function route(first) {
   if (shelf.open) { shelf.close(); tidy(); }
 }
 function go(hash) {
-  history.pushState(null, "", hash || location.pathname + location.search);
+  try {
+    history.pushState(null, "", hash || location.pathname + location.search);
+  } catch {
+    location.hash = hash; // some embedded previews don't allow pushState
+  }
   route();
 }
 const shutBook = () => go(shelf.open ? "#projects" : "");
@@ -144,6 +148,9 @@ addEventListener("hashchange", () => route());
 addEventListener("popstate", () => route());
 read.addEventListener("cancel", (e) => { e.preventDefault(); shutBook(); });
 shelf.addEventListener("cancel", (e) => { e.preventDefault(); shutShelf(); });
+// Browsers can close a dialog themselves on a second Escape, so keep the address in step
+read.addEventListener("close", () => { if (shown && !read.open) shutBook(); });
+shelf.addEventListener("close", () => { if (location.hash === "#projects" && !shelf.open && !phone.matches) shutShelf(); });
 read.addEventListener("click", (e) => { if (e.target === read || e.target.closest(".shut")) shutBook(); });
 $("back").addEventListener("click", shutShelf);
 phone.addEventListener("change", () => { if (phone.matches && shelf.open) read.open ? shelf.close() : shutShelf(); });
