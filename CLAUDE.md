@@ -9,7 +9,7 @@ Plain HTML and CSS. No build step, no dependencies. JavaScript is only in `home.
 - `index.html`: home page, with the project case studies on the same page
 - `resume.html`: web resume, and the source for `resume.pdf`
 - `style.css`: styles for `index.html` (`resume.html` has its own). It's linked as `style.css?v=N`. Raise N whenever it changes, or returning visitors see the new page with old styles.
-- `home.js`: plays the showcase at the top and opens a project when a link points to it. Linked as `home.js?v=N`, same rule. Without it, the page still shows and links to everything.
+- `home.js`: plays the two videos at the top and opens a project when a link points to it. Linked as `home.js?v=N`, same rule. Without it, the page still shows and links to everything.
 - `video/`: muted recordings of the projects running, for the showcase. Keep each under about 500 KB.
 - `images/`: project pictures, the study picture, and Keith's photo once he adds it
 - `favicon.svg`: the browser icon, a white K on dark blue
@@ -55,16 +55,19 @@ The photo is still a dashed placeholder frame. A comment above it in `index.html
 
 - Modern and plain: dark blue (`--blue`) with shades of white. The colours are variables at the top of `style.css`. Don't add other accent colours.
 - One light theme on purpose. The page looks the same when a device is in dark mode.
-- Red Hat Display for headings, Red Hat Text for everything else.
-- Keep it clean. A project shows only its thumbnail and name, and the details sit in a dropdown.
+- Host Grotesk, in weights 400 and 500 only. The resume still uses Red Hat.
+- Keep it clean. A project shows only its pictures and name, and the details sit in a dropdown.
+- It must not look AI-made. Avoid pill buttons, tinted boxes, big rounded cards, soft shadows, heavy tight headlines, taglines under every title, and icons in circles. Use plain text links, real screenshots and white space.
 - Don't use Moegotchi art as the site's branding.
 
 ## The home page
 
-- Clean, minimal and fluid, like Apple's site. Order: name and links, showcase, project gallery, study, footer.
-- The showcase is a dark blue card that opens to full width on scroll. Its videos sit in a window or phone frame, with real text beside them. It has a Pause button, stops when off screen, and doesn't start by itself under `prefers-reduced-motion`.
+- Clean, minimal and fluid. Order: links, a short introduction, both projects running, a strip of pictures for each project, the study, footer.
+- "Enter the study" is the only button style on the page. Every other link is plain underlined text.
+- The two videos play side by side on a flat dark blue band. They stop when off screen, have a Pause button, and don't start by themselves under `prefers-reduced-motion`.
+- Keith's brother has a site too. Follow its restraint, never its layout or words.
 - `video/moegotchi.mp4` is the real extension in its mock mode, on made-up pages. `video/desire-path.mp4` is the real frontend in its demo mode, with its built-in sample routes and a sped-up run.
-- To add a project: a `.scene` and a tab in the showcase, and a `<details>` in the gallery.
+- To add a project: an `<article>` with a `.strip` of pictures, its name and a `<details>`.
 
 ## The study
 
