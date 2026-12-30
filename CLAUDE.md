@@ -75,7 +75,8 @@ A second front end with the same facts. The plain site stays the home page and t
 - `study/index.html` holds all the text, so it works without JavaScript. `study.js` adds the shelf, the books and the lamp. Raise `?v=N` on `study.css` and `study.js` when they change.
 - The look: moonlit dark wood and black leather, grey newsprint, blackletter only for Keith's name. One chair. No yellow. Moegotchi art appears only for the Moegotchi project.
 - The pictures are renders of an original 3D scene, which isn't in this repo. Positions in `study.css` (`.case`, `.route`, `.lamp`, `.portrait`) and in `PLACE` in `study.js` are percentages of those pictures, so they must change if the camera does.
-- To add a book: an `<article class="book">` in `#pages`, a line in the contents list and a link in `#spines` with four pull-out pictures.
+- An opened book is text over a render of a real open book (`img/open-*.webp`), sized with the picture. Under 1000px wide or 600px tall it becomes a single page. Keep the text short enough to fit both pages.
+- To add a book: an `<article class="book">` in `#pages` with its own open-book picture, a line in the contents list and a link in `#spines` with four pull-out pictures.
 - `img/moegotchi.webp` is the real extension in its mock mode, on a made-up video page.
 - When a fact changes on the plain site, change it here too.
 

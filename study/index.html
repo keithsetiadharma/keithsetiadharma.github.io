@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manufacturing+Consent&text=Keith%20Setiadharma&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:wght@600..700&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap">
-<link rel="stylesheet" href="study.css?v=1">
+<link rel="stylesheet" href="study.css?v=2">
 </head>
 <body>
 <a class="skip" href="#front">Skip to the front page</a>
@@ -81,10 +81,10 @@
 
 <!-- The two books. study.js opens them over the page; without it they sit here as plain sections. -->
 <div id="pages">
-<article class="book" id="moegotchi" aria-labelledby="t-moe" style="--c:#22365c">
+<article class="book" id="moegotchi" aria-labelledby="t-moe" style="--c:#1d3160;--open:url(img/open-moe.webp)">
 <div class="board">
 <h2 id="t-moe" tabindex="-1">Moegotchi</h2>
-<p>A Chrome extension with a pixel-art sidekick that judges whether a page helps with your task, and reacts in character.</p>
+<p>A Chrome extension with a <span class="nb">pixel-art</span> sidekick that judges whether a page helps with your task, and reacts in character.</p>
 <dl>
 <dt>Award</dt><dd>Best Solo Hack, Fall Hacks 26</dd>
 <dt>Role</dt><dd>Solo, with Claude Code as an assistant</dd>
@@ -100,7 +100,7 @@
 </div>
 </article>
 
-<article class="book" id="desire-path" aria-labelledby="t-dp" style="--c:#1b4644">
+<article class="book" id="desire-path" aria-labelledby="t-dp" style="--c:#1b4b45;--open:url(img/open-dp.webp)">
 <div class="board">
 <h2 id="t-dp" tabindex="-1">Desire Path</h2>
 <p>A running-route generator built around elevation. It suggests loops from easy to hard that fit your distance or time.</p>
@@ -125,8 +125,8 @@
 <div class="scene">
 <img data-src="img/shelf.webp" alt="" width="1920" height="1200">
 <div class="spines" id="spines">
-<a href="#moegotchi" data-key="moe" data-note="A browser sidekick that keeps you on task. Best Solo Hack, Fall Hacks 26."><span>Moegotchi</span></a>
-<a href="#desire-path" data-key="dp" data-note="Running routes built around elevation. StormHacks 2026, in a team of 4."><span>Desire Path</span></a>
+<a href="#moegotchi" data-key="moe" style="--shift:4.7cqh" data-note="A browser sidekick that keeps you on task. Best Solo Hack, Fall Hacks 26."><span>Moegotchi</span></a>
+<a href="#desire-path" data-key="dp" style="--shift:-5.1cqh" data-note="Running routes built around elevation. StormHacks 2026, in a team of 4."><span>Desire Path</span></a>
 <a href="../resume.pdf" data-key="st" data-note="One page. Opens as a PDF."><span>Resume</span></a>
 </div>
 <p class="note" id="note" aria-hidden="true"></p>
@@ -135,6 +135,6 @@
 </dialog>
 <dialog class="read" id="read"></dialog>
 
-<script src="study.js?v=1" defer></script>
+<script src="study.js?v=2" defer></script>
 </body>
 </html>
