@@ -8,8 +8,8 @@ Plain HTML and CSS. No build step, no dependencies, no JavaScript.
 
 - `index.html`: home page, with the project case studies on the same page
 - `resume.html`: web resume, and the source for `resume.pdf`
-- `style.css`: styles for `index.html` (`resume.html` has its own)
-- `sprites/`: Moegotchi pixel art, for its case study only
+- `style.css`: styles for `index.html` (`resume.html` has its own). It's linked as `style.css?v=N`. Raise N whenever it changes, or returning visitors see the new page with old styles.
+- `images/`: Keith's photo and project thumbnails, once he adds them
 - `favicon.svg`: the browser icon, a white K on dark blue
 - `CNAME`: the custom domain. Don't delete or edit it.
 - `.nojekyll`: makes GitHub Pages serve the files as they are
@@ -36,7 +36,7 @@ Plain HTML and CSS. No build step, no dependencies, no JavaScript.
 - With no clicks: that Moegotchi won Best Solo Hack at Fall Hacks 26
 - Within two clicks: any project's case study
 
-The photo isn't on the site yet. A comment in `index.html` marks where it goes.
+The photo and thumbnails are still dashed placeholder frames. A comment above each one in `index.html` has the `<img>` tag to swap in. Photo: 800 x 1000. Thumbnails: 1600 x 1000.
 
 **A plain list of projects always exists.** However themed the site gets, all projects stay reachable as a simple, skimmable list.
 
@@ -53,13 +53,13 @@ The photo isn't on the site yet. A comment in `index.html` marks where it goes.
 - Modern and plain: dark blue (`--blue`) with shades of white. The colours are variables at the top of `style.css`. Don't add other accent colours.
 - One light theme on purpose. The page looks the same when a device is in dark mode.
 - Red Hat Display for headings, Red Hat Text for everything else.
-- Keep Moegotchi art inside the Moegotchi case study. It isn't the site's branding.
-- Each project gets one figure that shows how it works.
+- Keep it clean. A project shows only its thumbnail and name, and the details sit in a dropdown.
+- Don't use Moegotchi art as the site's branding.
 
 ## Content
 
 - Never invent facts, numbers, quotes or results. If something is missing, ask Keith.
-- Case studies cover the problem, how it works, the challenges and what's next. The award or event, Keith's role, the stack and the links come first.
+- As little text as possible. A dropdown holds one sentence on what the project is, the award or event, Keith's role, the stack, the code link and one or two short points.
 - Say what Keith did and what teammates did. Desire Path was a team of 4, and he worked on the backend.
 - Write in first person, in plain and specific words. Body lines stay under 80 characters.
 - If a fact appears in both `index.html` and the resume, change both.

@@ -15,160 +15,75 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
 
 <header class="hero">
 <div class="wrap">
-<h1>Keith Setiadharma</h1>
-<div class="intro">
 <div>
-<p class="want">I’m looking for a software co-op for Summer 2027.</p>
-<p>I’m a Computing Science student at Simon Fraser University in Burnaby, BC. I like building software with some character to it, and I work mostly in Python, JavaScript and C++. Outside class I go to hackathons and tutor math and science.</p>
+<h1>Keith Setiadharma</h1>
+<p class="want">Computing Science student at SFU, looking for a software co-op for Summer 2027.</p>
 <ul class="links">
-<li><a class="main" href="resume.pdf">Resume (PDF)</a></li>
-<li><a href="mailto:keithsetiadharma@gmail.com">keithsetiadharma@gmail.com</a></li>
+<li><a class="main" href="resume.pdf">Resume</a></li>
+<li><a href="mailto:keithsetiadharma@gmail.com">Email</a></li>
 <li><a href="https://github.com/keithsetiadharma">GitHub</a></li>
 <li><a href="https://www.linkedin.com/in/keith-setiadharma">LinkedIn</a></li>
 </ul>
+<a class="award" href="#moegotchi"><span class="big">Best Solo Hack, Fall Hacks 26</span>for Moegotchi</a>
 </div>
-<!-- Photo: add photo.jpg to this folder, then put
-     <img src="photo.jpg" alt="Keith Setiadharma" width="320" height="320"> here, above the award. -->
-<a class="award" href="#moegotchi">
-<span class="big">Best Solo Hack, Fall Hacks 26</span>
-I designed and built <u>Moegotchi</u> on my own, a browser sidekick that keeps you on task.
-</a>
-</div>
+<!-- Photo: replace this div with
+     <img class="photo" src="images/photo.jpg" alt="Keith Setiadharma" width="800" height="1000"> -->
+<div class="photo frame">Photo of me</div>
 </div>
 </header>
 
-<main>
-<nav class="index" id="projects" aria-label="Projects">
-<div class="wrap">
-<ul>
-<li><a href="#moegotchi"><b>Moegotchi</b><span>Chrome extension that judges whether a page helps with your task</span></a></li>
-<li><a href="#desire-path"><b>Desire Path</b><span>Running-route generator built around elevation</span></a></li>
-</ul>
-</div>
-</nav>
-
-<article class="project" id="moegotchi">
-<div class="wrap">
-<div class="side">
-<h2>Moegotchi</h2>
-<dl class="facts">
-<div><dt>Award</dt><dd>Best Solo Hack, Fall Hacks 26</dd></div>
-<div><dt>My role</dt><dd>Solo: design and build</dd></div>
-<div><dt>Stack</dt><dd>JavaScript, HTML/CSS, Chrome Manifest V3, Gemini API</dd></div>
-<div><dt>Code</dt><dd><a href="https://github.com/keithsetiadharma/moegotchi">Moegotchi on GitHub</a></dd></div>
-</dl>
-</div>
-<div>
-<p class="tag">A Chrome extension that puts a pixel-art sidekick on every webpage. It judges whether the page helps with your task, and reacts in character.</p>
-<figure>
-<div class="verdicts">
-<img src="sprites/kitty-neutral.svg" alt="Kitty, a pixel-art cat and one of the ten sidekicks" width="104" height="104" loading="lazy">
+<main class="wrap projects" id="projects">
+<details id="moegotchi">
+<summary>
+<!-- Thumbnail: replace this div with
+     <img class="thumb" src="images/moegotchi.jpg" alt="Screenshot of Moegotchi" width="1600" height="1000" loading="lazy"> -->
+<div class="thumb frame">Moegotchi thumbnail</div>
+<div class="name"><h2>Moegotchi</h2></div>
+</summary>
+<div class="info">
+<p>A Chrome extension with a pixel-art sidekick that judges whether a page helps with your task, and reacts in character.</p>
 <dl>
-<div><dt>On YouTube, watching a lecture for your task</dt><dd>“...Not bad. Don’t get used to it.”</dd></div>
-<div><dt>On YouTube, watching something unrelated</dt><dd>“Really? Close that. I’m not watching. Much.”</dd></div>
+<dt>Award</dt><dd>Best Solo Hack, Fall Hacks 26</dd>
+<dt>Role</dt><dd>Solo, with Claude Code as an assistant</dd>
+<dt>Stack</dt><dd>JavaScript, Chrome Manifest V3, Gemini API</dd>
+<dt>Code</dt><dd><a href="https://github.com/keithsetiadharma/moegotchi">Moegotchi on GitHub</a></dd>
 </dl>
+<p><b>Why:</b> blockers ban all of YouTube, even when you’re watching a lecture.</p>
+<p><b>Hardest part:</b> the free API’s daily limit. Caching and a lighter model keep each check cheap.</p>
 </div>
-<figcaption>Same site, different verdict. These are two of Kitty’s test lines.</figcaption>
-</figure>
-<div class="cols">
-<section>
-<h3>The problem</h3>
-<p>Website blockers are blunt. They block YouTube even when you are watching a lecture, and let through anything that isn’t on the list. A grey “blocked” page is easy to resent and easy to switch off.</p>
-<p>Moegotchi looks at what the page is about, relative to your task, and motivates you with a character instead of a wall.</p>
-</section>
-<section>
-<h3>How it works</h3>
-<ol>
-<li>You enter a task and pick one of ten sidekicks.</li>
-<li>When a page settles, the extension checks its cache, then gathers evidence, cheapest first: title, URL and description, then a screenshot on YouTube and Vimeo, or the headings elsewhere if Gemini is unsure.</li>
-<li>Gemini returns a structured verdict with lines in the sidekick’s voice.</li>
-<li>Plain code updates affection, and the sidekick reacts on every open tab. Strict ones close a distracting tab after a countdown.</li>
-</ol>
-</section>
-<section>
-<h3>Challenges</h3>
-<ul>
-<li><b>Rate limits.</b> I hit the free tier’s daily cap early. That pushed the design toward caching, a lighter model for frequent checks, and a mock mode for development.</li>
-<li><b>Scrolling.</b> The tab-closing countdown kept restarting while Shorts were being scrolled, so the tab never closed. Now a running countdown keeps going.</li>
-<li><b>False alarms.</b> Unclear pages get the benefit of the doubt, so nobody is scolded in the middle of an essay.</li>
-</ul>
-</section>
-<section>
-<h3>What’s next</h3>
-<p>To-do lists with Gemini function calling, chatting with your sidekick, more sidekicks and pet evolution. I also haven’t formally measured how accurate the verdicts are yet.</p>
-<p>I used Claude Code as a coding assistant during the build.</p>
-</section>
-</div>
-</div>
-</div>
-</article>
+</details>
 
-<article class="project" id="desire-path">
-<div class="wrap">
-<div class="side">
-<h2>Desire Path</h2>
-<dl class="facts">
-<div><dt>Event</dt><dd>StormHacks 2026, built in 2 days</dd></div>
-<div><dt>My role</dt><dd>Backend, in a team of 4</dd></div>
-<div><dt>Stack</dt><dd>Python, FastAPI, PostgreSQL, JWT; React front end by teammates</dd></div>
-<div><dt>Code</dt><dd><a href="https://github.com/parchedAlbumen/desirePath-">Desire Path on GitHub</a></dd></div>
+<details id="desire-path">
+<summary>
+<!-- Thumbnail: replace this div with
+     <img class="thumb" src="images/desire-path.jpg" alt="Screenshot of Desire Path" width="1600" height="1000" loading="lazy"> -->
+<div class="thumb frame">Desire Path thumbnail</div>
+<div class="name"><h2>Desire Path</h2></div>
+</summary>
+<div class="info">
+<p>A running-route generator built around elevation. It suggests loops from easy to hard that fit your distance or time.</p>
+<dl>
+<dt>Event</dt><dd>StormHacks 2026, built in 2 days</dd>
+<dt>Role</dt><dd>Backend, in a team of 4</dd>
+<dt>Stack</dt><dd>Python, FastAPI, PostgreSQL</dd>
+<dt>Code</dt><dd><a href="https://github.com/parchedAlbumen/desirePath-">Desire Path on GitHub</a></dd>
 </dl>
+<p><b>What I built:</b> login, private saved routes, rate limits, calorie estimates and run stats.</p>
 </div>
-<div>
-<p class="tag">A running-route generator built around elevation. Give it a starting point, a distance or time and an elevation range, and it suggests loops from easy to hard.</p>
-<figure>
-<ul class="loops">
-<li><svg viewBox="0 0 200 70" aria-hidden="true"><path d="M0 58C40 56 60 50 100 52S160 58 200 57V70H0Z" fill="#a9bbdf"/><path d="M0 58C40 56 60 50 100 52S160 58 200 57" fill="none" stroke="#12285f" stroke-width="3"/></svg><div><b>Easy Loop</b>Gentle paths</div></li>
-<li><svg viewBox="0 0 200 70" aria-hidden="true"><path d="M0 56C25 54 35 34 60 36S95 52 120 42S165 30 200 54V70H0Z" fill="#a9bbdf"/><path d="M0 56C25 54 35 34 60 36S95 52 120 42S165 30 200 54" fill="none" stroke="#12285f" stroke-width="3"/></svg><div><b>Steady Loop</b>Rolling paths</div></li>
-<li><svg viewBox="0 0 200 70" aria-hidden="true"><path d="M0 58C20 54 30 14 55 12S80 46 100 40S130 4 150 8S180 50 200 56V70H0Z" fill="#a9bbdf"/><path d="M0 58C20 54 30 14 55 12S80 46 100 40S130 4 150 8S180 50 200 56" fill="none" stroke="#12285f" stroke-width="3"/></svg><div><b>Hill Loop</b>Hilly paths</div></li>
-</ul>
-<figcaption>The three kinds of route it suggests. Elevation shapes are illustrative.</figcaption>
-</figure>
-<div class="cols">
-<section>
-<h3>What I built</h3>
-<ul>
-<li>Saved-route storage, with difficulty, terrain and estimated time</li>
-<li>Calorie estimates and a run-history stats endpoint</li>
-<li>Registration and login with JWT</li>
-</ul>
-</section>
-<section>
-<h3>Keeping it private and reliable</h3>
-<p>Each saved route can only be opened by the runner who owns it, and rate limits have separate tiers for guests and logged-in users. The four of us worked through feature branches and pull requests, and had a working app by the end of the weekend.</p>
-</section>
-</div>
-</div>
-</div>
-</article>
-
-<section class="more">
-<div class="wrap">
-<h2>Outside of code</h2>
-<div>
-<p>I’ve tutored math and science one-on-one since May 2025, and run the livestream for St. Mary’s Parish in Vancouver as a volunteer since May 2021.</p>
-<p><a href="resume.html">Read my resume on the web</a></p>
-</div>
-</div>
-</section>
+</details>
 </main>
 
 <footer>
 <div class="wrap">
-<h2>Hiring for Summer 2027? I’d love to hear from you.</h2>
-<ul class="links">
-<li><a href="mailto:keithsetiadharma@gmail.com">keithsetiadharma@gmail.com</a></li>
-<li><a href="resume.pdf">Resume (PDF)</a></li>
-<li><a href="https://github.com/keithsetiadharma">GitHub</a></li>
-<li><a href="https://www.linkedin.com/in/keith-setiadharma">LinkedIn</a></li>
-</ul>
+<a href="mailto:keithsetiadharma@gmail.com">keithsetiadharma@gmail.com</a>
+<a href="resume.html">Resume as a web page</a>
 </div>
 </footer>
 </body>
