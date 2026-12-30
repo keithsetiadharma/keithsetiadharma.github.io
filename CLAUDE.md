@@ -11,7 +11,7 @@ Plain HTML and CSS. No build step, no dependencies. Only `study/` uses JavaScrip
 - `style.css`: styles for `index.html` (`resume.html` has its own). It's linked as `style.css?v=N`. Raise N whenever it changes, or returning visitors see the new page with old styles.
 - `images/`: Keith's photo and project thumbnails, once he adds them
 - `favicon.svg`: the browser icon, a white K on dark blue
-- `study/`: the gothic study version, at `/study/` (see below). The plain site doesn't link to it yet.
+- `study/`: the gothic study version, at `/study/` (see below). The home page links to it in the footer.
 - `CNAME`: the custom domain. Don't delete or edit it.
 - `.nojekyll`: makes GitHub Pages serve the files as they are
 
@@ -80,4 +80,4 @@ A second front end with the same facts. The plain site stays the home page and t
 
 ## Where it's going
 
-The plain site is the main site. Keith asked for the study to be built on its own branch, and it goes live only when he says so. Don't move to Next.js unless Keith asks.
+The plain site is the main site. The study is live at `/study/` as an extra, by Keith's choice. Don't move to Next.js unless Keith asks.
