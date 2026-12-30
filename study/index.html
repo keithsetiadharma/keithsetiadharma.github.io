@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keith Setiadharma’s study</title>
+<meta name="description" content="Keith Setiadharma, Computing Science student at Simon Fraser University, looking for a Summer 2027 software co-op.">
+<meta property="og:title" content="Keith Setiadharma’s study">
+<meta property="og:description" content="Computing Science student at SFU, looking for a Summer 2027 software co-op.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keithsetiadharma.com/study/">
+<meta property="og:image" content="https://keithsetiadharma.com/study/img/share.jpg">
+<link rel="canonical" href="https://keithsetiadharma.com/">
+<link rel="icon" href="../favicon.svg">
+<meta name="theme-color" media="(min-width:760px)" content="#0c0b0e">
+<meta name="theme-color" media="(max-width:759px)" content="#d8d5cb">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manufacturing+Consent&text=Keith%20Setiadharma&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:wght@600..700&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap">
+<link rel="stylesheet" href="study.css?v=1">
+</head>
+<body>
+<a class="skip" href="#front">Skip to the front page</a>
+
+<!-- The room. Phones don't show it, and the empty source stops them downloading it. -->
+<section class="scene" id="room" aria-label="The study">
+<picture>
+<source media="(max-width:759px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+<source type="image/avif" sizes="max(100vw,160vh)" srcset="img/room-1280.avif 1280w,img/room-1920.avif 1920w,img/room-2560.avif 2560w">
+<img src="img/room-1920.webp" sizes="max(100vw,160vh)" srcset="img/room-1280.webp 1280w,img/room-1920.webp 1920w,img/room-2560.webp 2560w" alt="A dark study at night, with a desk under a tall arched window, one leather chair and shelves of books" width="2560" height="1600" fetchpriority="high">
+</picture>
+<img class="unlit" id="unlit" alt="" width="2560" height="1600">
+<!-- Photo: replace this span with
+     <img class="portrait" src="../images/photo.jpg" alt="" width="800" height="1000"> -->
+<span class="portrait" aria-hidden="true">Photo of me</span>
+<a class="spot case" id="case" href="#projects"><span>Browse my projects</span></a>
+<a class="spot route" href="#desire-path"><span>Desire Path</span></a>
+<button class="spot lamp" id="lamp" type="button" aria-pressed="true" aria-label="Desk lamp"><span>Lamp</span></button>
+</section>
+<div class="dim" id="dim"></div>
+
+<main class="paper" id="front">
+<header class="plate">
+<h1>Keith Setiadharma</h1>
+<p class="ear won"><a href="#moegotchi"><b>Best Solo Hack</b> Fall Hacks 26,<br>for Moegotchi</a></p>
+<p class="ear">Computing Science student at SFU</p>
+</header>
+<nav aria-label="Main">
+<a href="#projects">Projects</a>
+<a href="../resume.pdf">Resume</a>
+<a href="mailto:keithsetiadharma@gmail.com">Email</a>
+<a href="https://github.com/keithsetiadharma">GitHub</a>
+<a href="https://www.linkedin.com/in/keith-setiadharma">LinkedIn</a>
+<a href="../">Plain site</a>
+</nav>
+<p class="banner">I’m looking for a software co-op for Summer 2027</p>
+
+<div class="lead">
+<!-- Photo: replace this div with
+     <img class="photo" src="../images/photo.jpg" alt="Keith Setiadharma" width="800" height="1000"> -->
+<div class="photo frame">Photo of me</div>
+<section class="index" id="projects" aria-labelledby="ix">
+<h2 id="ix">In this issue</h2>
+<ol>
+<li><a href="#moegotchi"><b>Moegotchi</b><i></i><b>2</b><span>A browser sidekick that keeps you on task</span></a></li>
+<li><a href="#desire-path"><b>Desire Path</b><i></i><b>3</b><span>Running routes built around elevation</span></a></li>
+<li><a href="../resume.pdf"><b>Resume</b><i></i><b>4</b><span>One page, PDF</span></a></li>
+</ol>
+</section>
+</div>
+
+<div class="stories">
+<a href="#moegotchi"><img src="img/moegotchi.webp" alt="Moegotchi’s cat scolding someone for watching a cat video, and counting down to closing the tab" width="1200" height="750" loading="lazy"><h2>A browser sidekick that can tell when you’re slacking</h2></a>
+<a href="#desire-path"><img src="img/map-ink.png" alt="Drawing of a running loop across contour lines" width="1200" height="750" loading="lazy"><h2>Running routes, chosen by how hilly you want them</h2></a>
+</div>
+
+<p class="hire">Hiring for Summer 2027? <a href="mailto:keithsetiadharma@gmail.com">keithsetiadharma@gmail.com</a></p>
+</main>
+
+<!-- The two books. study.js opens them over the page; without it they sit here as plain sections. -->
+<div id="pages">
+<article class="book" id="moegotchi" aria-labelledby="t-moe" style="--c:#22365c">
+<div class="board">
+<h2 id="t-moe" tabindex="-1">Moegotchi</h2>
+<p>A Chrome extension with a pixel-art sidekick that judges whether a page helps with your task, and reacts in character.</p>
+<dl>
+<dt>Award</dt><dd>Best Solo Hack, Fall Hacks 26</dd>
+<dt>Role</dt><dd>Solo, with Claude Code as an assistant</dd>
+<dt>Stack</dt><dd>JavaScript, Chrome Manifest V3, Gemini API</dd>
+<dt>Code</dt><dd><a href="https://github.com/keithsetiadharma/moegotchi">Moegotchi on GitHub</a></dd>
+</dl>
+</div>
+<div class="leaf">
+<img src="img/moegotchi.webp" alt="Moegotchi’s cat scolding someone for watching a cat video, and counting down to closing the tab" width="1200" height="750" loading="lazy">
+<p><b>Why:</b> blockers ban all of YouTube, even when you’re watching a lecture.</p>
+<p><b>Hardest part:</b> the free API’s daily limit. Caching and a lighter model keep each check cheap.</p>
+<div class="turn"><button type="button" class="shut">Close</button><a href="#desire-path">Next: Desire Path</a></div>
+</div>
+</article>
+
+<article class="book" id="desire-path" aria-labelledby="t-dp" style="--c:#1b4644">
+<div class="board">
+<h2 id="t-dp" tabindex="-1">Desire Path</h2>
+<p>A running-route generator built around elevation. It suggests loops from easy to hard that fit your distance or time.</p>
+<dl>
+<dt>Event</dt><dd>StormHacks 2026, built in 2 days</dd>
+<dt>Role</dt><dd>Backend, in a team of 4</dd>
+<dt>Stack</dt><dd>Python, FastAPI, PostgreSQL</dd>
+<dt>Code</dt><dd><a href="https://github.com/parchedAlbumen/desirePath-">Desire Path on GitHub</a></dd>
+</dl>
+</div>
+<div class="leaf">
+<!-- Screenshot: replace the drawing's src with ../images/desire-path.jpg and update its alt text -->
+<img class="ink" src="img/map-ink.png" alt="Drawing of a running loop across contour lines" width="1200" height="750" loading="lazy">
+<p><b>What I built:</b> login, private saved routes, rate limits, calorie estimates and run stats.</p>
+<div class="turn"><button type="button" class="shut">Close</button><a href="#moegotchi">Next: Moegotchi</a></div>
+</div>
+</article>
+</div>
+
+<!-- The close-up of the shelf. Pictures load when it first opens. -->
+<dialog class="shelf" id="shelf" aria-label="Project shelf">
+<div class="scene">
+<img data-src="img/shelf.webp" alt="" width="1920" height="1200">
+<div class="spines" id="spines">
+<a href="#moegotchi" data-key="moe" data-note="A browser sidekick that keeps you on task. Best Solo Hack, Fall Hacks 26."><span>Moegotchi</span></a>
+<a href="#desire-path" data-key="dp" data-note="Running routes built around elevation. StormHacks 2026, in a team of 4."><span>Desire Path</span></a>
+<a href="../resume.pdf" data-key="st" data-note="One page. Opens as a PDF."><span>Resume</span></a>
+</div>
+<p class="note" id="note" aria-hidden="true"></p>
+</div>
+<button type="button" class="back" id="back">Back to the study</button>
+</dialog>
+<dialog class="read" id="read"></dialog>
+
+<script src="study.js?v=1" defer></script>
+</body>
+</html>

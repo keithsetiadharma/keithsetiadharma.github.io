@@ -4,13 +4,14 @@ Keith Setiadharma's portfolio, live at https://keithsetiadharma.com. Its job is 
 
 ## Current state
 
-Plain HTML and CSS. No build step, no dependencies, no JavaScript.
+Plain HTML and CSS. No build step, no dependencies. Only `study/` uses JavaScript.
 
 - `index.html`: home page, with the project case studies on the same page
 - `resume.html`: web resume, and the source for `resume.pdf`
 - `style.css`: styles for `index.html` (`resume.html` has its own). It's linked as `style.css?v=N`. Raise N whenever it changes, or returning visitors see the new page with old styles.
 - `images/`: Keith's photo and project thumbnails, once he adds them
 - `favicon.svg`: the browser icon, a white K on dark blue
+- `study/`: the gothic study version, at `/study/` (see below). The plain site doesn't link to it yet.
 - `CNAME`: the custom domain. Don't delete or edit it.
 - `.nojekyll`: makes GitHub Pages serve the files as they are
 
@@ -56,6 +57,19 @@ The photo and thumbnails are still dashed placeholder frames. A comment above ea
 - Keep it clean. A project shows only its thumbnail and name, and the details sit in a dropdown.
 - Don't use Moegotchi art as the site's branding.
 
+## The study
+
+A second front end with the same facts. The plain site stays the home page and the plain list of projects.
+
+- Desktop: a rendered room, with a newspaper that scrolls up over it and works as the menu. The bookcase opens a close-up of the shelf, where books slide out and open. The desk lamp switches off.
+- Phones (under 760px): only the newspaper. They must never download the room pictures.
+- `study/index.html` holds all the text, so it works without JavaScript. `study.js` adds the shelf, the books and the lamp. Raise `?v=N` on `study.css` and `study.js` when they change.
+- The look: moonlit dark wood and black leather, grey newsprint, blackletter only for Keith's name. One chair. No yellow. Moegotchi art appears only for the Moegotchi project.
+- The pictures are renders of an original 3D scene, which isn't in this repo. Positions in `study.css` (`.case`, `.route`, `.lamp`, `.portrait`) and in `PLACE` in `study.js` are percentages of those pictures, so they must change if the camera does.
+- To add a book: an `<article class="book">` in `#pages`, a line in the contents list and a link in `#spines` with four pull-out pictures.
+- `img/moegotchi.webp` is the real extension in its mock mode, on a made-up video page.
+- When a fact changes on the plain site, change it here too.
+
 ## Content
 
 - Never invent facts, numbers, quotes or results. If something is missing, ask Keith.
@@ -66,4 +80,4 @@ The photo and thumbnails are still dashed placeholder frames. A comment above ea
 
 ## Where it's going
 
-The focus is this plain site. A themed version, a gothic study with projects as books, is only a maybe. Don't start it, or a move to Next.js, unless Keith asks.
+The plain site is the main site. Keith asked for the study to be built on its own branch, and it goes live only when he says so. Don't move to Next.js unless Keith asks.
