@@ -39,9 +39,9 @@ nav .button{margin-left:auto}
 .pause[hidden]{display:none}
 .pause:focus-visible{outline:3px solid;outline-offset:3px}
 
-article{padding-top:clamp(72px,11vw,170px)}
-.strip{--h:clamp(300px,60vh,600px);display:flex;gap:clamp(12px,1.6vw,28px);overflow-x:auto;padding-inline:var(--side);scroll-padding-inline:var(--side);scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-bottom:18px}
-.strip img{flex:none;height:var(--h);width:auto;scroll-snap-align:start;box-shadow:0 0 0 1px var(--line);margin-block:1px;border-radius:6px}
+article{padding-top:clamp(84px,13vw,200px)}
+.strip{--h:clamp(300px,60vh,600px);display:flex;gap:clamp(12px,1.6vw,28px);overflow-x:auto;padding-inline:var(--side);scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-bottom:18px}
+.strip img{flex:none;height:var(--h);width:auto;box-shadow:0 0 0 1px var(--line);margin-block:1px;border-radius:6px}
 #desire-path .strip img{border-radius:22px;box-shadow:none}
 .strip:focus-visible{outline-offset:-3px}
 
@@ -68,6 +68,9 @@ footer{padding:clamp(64px,9vw,130px) var(--side) 28px;display:flex;flex-wrap:wra
 @media(prefers-reduced-motion:no-preference){
 @supports(animation-timeline:view()){
 .phone{animation:lift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+.strip{view-timeline:--strip block}
+.strip img{animation:slide linear both;animation-timeline:--strip;animation-range:entry 0% cover 42%}
+@keyframes slide{from{translate:min(22vw,300px) 0}}
 @keyframes lift{from{translate:0 26px}to{translate:0 -26px}}
 }}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::details-content{transition:none!important;scroll-behavior:auto!important}}

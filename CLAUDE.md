@@ -65,6 +65,7 @@ The photo is still a dashed placeholder frame. A comment above it in `index.html
 - Clean, minimal and fluid. Order: links, a short introduction, both projects running, a strip of pictures for each project, the study, footer.
 - "Enter the study" is the only button style on the page. Every other link is plain underlined text.
 - The two videos play side by side on a flat dark blue band. They stop when off screen, have a Pause button, and don't start by themselves under `prefers-reduced-motion`.
+- The picture strips slide in from the right as you scroll to them. That and the phone's slight drift are the only scroll motion.
 - Keith's brother has a site too. Follow its restraint, never its layout or words.
 - `video/moegotchi.mp4` is the real extension in its mock mode, on made-up pages. `video/desire-path.mp4` is the real frontend in its demo mode, with its built-in sample routes and a sped-up run.
 - To add a project: an `<article>` with a `.strip` of pictures, its name and a `<details>`.
