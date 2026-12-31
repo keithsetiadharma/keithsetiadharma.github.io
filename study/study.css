@@ -174,14 +174,12 @@ html.js{overflow:hidden}
 .read .duo img{width:45%;height:auto}
 .cover[hidden]{display:none!important}
 .cover{position:absolute;left:50%;top:9.7%;width:39.8%;height:80.6%;transform-origin:0 0;display:grid;place-items:center;text-align:center;color:#d2b47a;font:600 4.2em/1.1 var(--head);padding:0 5% 6% 9%;text-shadow:0 1px 1px rgba(0,0,0,.6);pointer-events:none}
-.ency .cover{font-size:3.1em}
 .read .turn{position:absolute;z-index:4;margin:0;left:18.2%;right:17.8%;top:81%;height:2.6em;align-items:center;transition:opacity .25s}
 .read .turn button{min-height:2.6em}
 .read .next{display:block;margin-left:auto}
 .read .prev{display:block}
 .read .turn [disabled]{visibility:hidden}
 .read .busy .turn{opacity:0;pointer-events:none}
-.spines [data-key=st] span{font-size:36cqw}
 .shelf .scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 70% at 42% 30%,rgba(255,170,80,.16),transparent 70%);mix-blend-mode:screen;animation:flick 5s linear infinite}
 @keyframes flick{0%,100%{opacity:.55}7%{opacity:.8}13%{opacity:.5}24%{opacity:.95}31%{opacity:.65}43%{opacity:.85}52%{opacity:.45}61%{opacity:.9}74%{opacity:.6}82%{opacity:1}91%{opacity:.7}}
 }

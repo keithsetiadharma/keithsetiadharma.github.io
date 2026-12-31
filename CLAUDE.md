@@ -74,7 +74,7 @@ The photo is still a dashed placeholder frame. A comment above it in `index.html
 
 A second front end with the same facts. The plain site stays the home page and the plain list of projects.
 
-- Laptop and up (1000 x 560 or larger): a rendered room with candles, moonbeams and motes. A small newspaper floats at the bottom and is picked up to read. "Projects" puts it down and flies the camera to the bookshelf, where books slide out, open, and turn their pages. The resume is a book too, "An Encyclopedia of Keith", with the PDF link on its first page.
+- Laptop and up (1000 x 560 or larger): a rendered room with candles, moonbeams and motes. A small newspaper floats at the bottom and is picked up to read. "Projects" puts it down and flies the camera to the bookshelf, where books slide out, open, and turn their pages. The resume is a book too, titled just "Resume", with the PDF link on its first page.
 - Anything smaller: only the newspaper, and books read straight down. Phones must never download the room pictures or films.
 - `study/index.html` holds all the text, so it works without JavaScript. `study.js` adds everything that moves. Raise `?v=N` on `study.css` and `study.js` when they change.
 - The look: moonlit dark wood, candlelight, black leather, grey newsprint, blackletter only for Keith's name. One chair. Moegotchi art appears only for the Moegotchi project.
