@@ -11,9 +11,9 @@ Plain HTML and CSS. No build step, no dependencies. JavaScript is only in `home.
 - `style.css`: styles for `index.html` (`resume.html` has its own). It's linked as `style.css?v=N`. Raise N whenever it changes, or returning visitors see the new page with old styles.
 - `home.js`: plays the two videos at the top and opens a project when a link points to it. Linked as `home.js?v=N`, same rule. Without it, the page still shows and links to everything.
 - `video/`: muted recordings of the projects running, for the showcase. Keep each under about 500 KB.
-- `images/`: project pictures, the study picture, and Keith's photo once he adds it
+- `images/`: project pictures, and Keith's photo once he adds it
 - `favicon.svg`: the browser icon, a white K on dark blue
-- `study/`: the gothic study version, at `/study/` (see below). The home page has "Enter the study" buttons in the top bar and near the bottom.
+- `study/`: the gothic study version, at `/study/` (see below). The home page has one "Enter the study" button, in the top bar.
 - `CNAME`: the custom domain. Don't delete or edit it.
 - `.nojekyll`: makes GitHub Pages serve the files as they are
 
@@ -62,13 +62,14 @@ The photo is still a dashed placeholder frame. A comment above it in `index.html
 
 ## The home page
 
-- Clean, minimal and fluid. Order: links, a short introduction, both projects running, a strip of pictures for each project, the study, footer.
+- Clean, minimal and fluid. Order: links, a short introduction with the photo beside it, both projects running, the pictures for each project, footer.
 - "Enter the study" is the only button style on the page. Every other link is plain underlined text.
 - The two videos play side by side on a flat dark blue band. They stop when off screen, have a Pause button, and don't start by themselves under `prefers-reduced-motion`.
-- The picture strips slide in from the right as you scroll to them. That and the phone's slight drift are the only scroll motion.
+- A project's pictures are all visible at once. Never make visitors scroll sideways. They rise into place as you scroll, which with the phone's slight drift is the only scroll motion.
+- Don't repeat a link further down the page.
 - Keith's brother has a site too. Follow its restraint, never its layout or words.
 - `video/moegotchi.mp4` is the real extension in its mock mode, on made-up pages. `video/desire-path.mp4` is the real frontend in its demo mode, with its built-in sample routes and a sped-up run.
-- To add a project: an `<article>` with a `.strip` of pictures, its name and a `<details>`.
+- To add a project: an `<article>` with a `.shots` row of pictures, its name and a `<details>`.
 
 ## The study
 
