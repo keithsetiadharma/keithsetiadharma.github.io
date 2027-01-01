@@ -3,8 +3,8 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--white);color:var(--blue);font:400 18px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,p,dl,dd{margin:0}
-h1,h2,.say p{font-size:var(--big);font-weight:400;line-height:1.16;letter-spacing:-.022em}
-h1{font-weight:500}
+h1,h2{font-weight:500;letter-spacing:-.022em}
+h2{font-size:var(--big);font-weight:400;line-height:1.16}
 b,dd{font-weight:500}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px;transition:text-underline-offset .25s var(--ease)}
 a:hover{text-underline-offset:.3em}
@@ -20,18 +20,17 @@ img,video{display:block}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px}
 nav a:not(.button){padding-block:10px}
 nav .button{margin-left:auto}
-.intro{display:flex;justify-content:space-between;align-items:end;gap:clamp(24px,6vw,120px);padding-top:clamp(24px,5vh,60px)}
-.say{max-width:25em;font-size:var(--big)}
-.say p{text-wrap:pretty}
-.say p+p{margin-top:.5em}
+.intro{display:flex;align-items:center;gap:clamp(24px,3.5vw,56px);padding-top:clamp(24px,5vh,56px)}
+h1{font-size:clamp(38px,5vw,72px);line-height:1.05;margin-bottom:14px}
+.say p{max-width:36em;font-size:clamp(18px,1.5vw,22px);text-wrap:pretty}
+.say p+p{margin-top:4px}
 .say span{white-space:nowrap}
-.say a{text-decoration-thickness:2px}
-.photo{flex:none;width:clamp(120px,13vw,200px);aspect-ratio:4/5;object-fit:cover}
+.photo{flex:none;width:clamp(120px,13vw,190px);aspect-ratio:4/5;object-fit:cover}
 /* Empty frame: replace the whole <div class="frame"> with an <img> when the picture is ready */
 .frame{display:grid;place-items:center;text-align:center;border:1.5px dashed #9fb1d6;color:var(--mid);font-size:15px}
 
 /* Both screens share one height, set so they fit under the intro on a laptop */
-.stage{--h:clamp(360px,100svh - 445px,680px);position:relative;background:var(--blue);color:var(--white);display:flex;justify-content:center;gap:clamp(28px,6vw,110px);padding:clamp(40px,7vh,72px) var(--side)}
+.stage{--h:clamp(360px,100svh - 380px,680px);position:relative;background:var(--blue);color:var(--white);display:flex;justify-content:center;gap:clamp(28px,6vw,110px);padding:clamp(40px,7vh,72px) var(--side)}
 .stage video{height:var(--h);width:auto;max-width:none}
 .screen{border-radius:8px}
 .phone{border-radius:26px}
@@ -40,10 +39,13 @@ nav .button{margin-left:auto}
 .pause:focus-visible{outline:3px solid;outline-offset:3px}
 
 article{padding-top:clamp(84px,13vw,200px)}
-.strip{--h:clamp(300px,60vh,600px);display:flex;gap:clamp(12px,1.6vw,28px);overflow-x:auto;padding-inline:var(--side);scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-bottom:18px}
-.strip img{flex:none;height:var(--h);width:auto;box-shadow:0 0 0 1px var(--line);margin-block:1px;border-radius:6px}
-#desire-path .strip img{border-radius:22px;box-shadow:none}
-.strip:focus-visible{outline-offset:-3px}
+/* Every picture shows at once. In a row they share one height: each one's flex is its width over its height. */
+.shots{display:flex;align-items:flex-start;gap:clamp(12px,1.6vw,28px);padding-inline:var(--side)}
+.shots img{flex:var(--r) 1 0;width:0;height:auto}
+.wide img{--r:1.6;box-shadow:0 0 0 1px var(--line);border-radius:6px}
+.wide img:first-child{--r:.706}
+.tall{max-width:calc(1200px + 2 * var(--side))}
+.tall img{--r:.462;border-radius:22px}
 
 details{padding:14px var(--side) 0}
 summary{display:flex;align-items:baseline;justify-content:space-between;gap:20px;cursor:pointer;list-style:none;padding-block:8px}
@@ -59,18 +61,13 @@ details[open]::details-content{height:auto}
 .info dl{grid-column:2;grid-row:1/span 3;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 24px;align-content:start}
 .info dt{color:var(--mid)}
 
-.study{margin-top:clamp(90px,13vw,200px);padding-inline:var(--side);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:end}
-.study img{width:100%;height:auto}
-.study p{margin:10px 0 22px}
-
 footer{padding:clamp(64px,9vw,130px) var(--side) 28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 
 @media(prefers-reduced-motion:no-preference){
 @supports(animation-timeline:view()){
 .phone{animation:lift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
-.strip{view-timeline:--strip block}
-.strip img{animation:slide linear both;animation-timeline:--strip;animation-range:entry 0% cover 42%}
-@keyframes slide{from{translate:min(22vw,300px) 0}}
+.shots img{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+@keyframes rise{from{translate:0 48px}}
 @keyframes lift{from{translate:0 26px}to{translate:0 -26px}}
 }}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::details-content{transition:none!important;scroll-behavior:auto!important}}
@@ -78,11 +75,14 @@ footer{padding:clamp(64px,9vw,130px) var(--side) 28px;display:flex;flex-wrap:wra
 @media(max-width:860px){
 nav{gap:2px 18px}
 nav .button{margin-left:0}
-.photo{width:92px;font-size:14px}
 .stage{flex-direction:column;gap:24px;padding-block:28px 62px}
 .stage .screen{width:100%;height:auto;aspect-ratio:1/.86;object-fit:cover;object-position:100% 100%}
 .stage .phone{width:min(62%,300px);height:auto;align-self:end;animation:none}
-.strip{--h:min(54vh,400px)}
-.info,.study{grid-template-columns:minmax(0,1fr)}
-.info p,.info dl{grid-column:1;grid-row:auto}}
-@media(max-width:560px){.intro{flex-direction:column;align-items:start}}
+.info{grid-template-columns:minmax(0,1fr)}
+.info p,.info dl{grid-column:1;grid-row:auto}
+.shots{flex-wrap:wrap;justify-content:center}
+.wide img{flex:none;width:100%}
+.wide img:first-child{width:min(64%,300px);order:1}
+.tall img{flex:none;width:calc(50% - 8px)}
+.tall img:nth-child(3):last-child{width:calc(50% - 8px)}}
+@media(max-width:560px){.intro{flex-direction:column;align-items:start}.photo{width:104px}}

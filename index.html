@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script src="home.js?v=2" defer></script>
 </head>
 <body>
@@ -30,14 +30,14 @@
 <a class="button" href="study/">Enter the study</a>
 </nav>
 <div class="intro">
+<!-- Photo: replace this div with
+     <img class="photo" src="images/photo.jpg" alt="Keith Setiadharma" width="800" height="1000"> -->
+<div class="photo frame">Photo of me</div>
 <div class="say">
 <h1>Keith Setiadharma</h1>
 <p>I’m a Computing Science student at SFU, looking for a software <span>co-op</span> for Summer 2027.</p>
 <p>My Chrome extension, <a href="#moegotchi">Moegotchi</a>, won Best Solo Hack at Fall Hacks 26.</p>
 </div>
-<!-- Photo: replace this div with
-     <img class="photo" src="images/photo.jpg" alt="Keith Setiadharma" width="800" height="1000"> -->
-<div class="photo frame">Photo of me</div>
 </div>
 </header>
 
@@ -50,11 +50,10 @@
 
 <main id="projects" aria-label="Projects">
 <article id="moegotchi">
-<div class="strip" tabindex="0" role="region" aria-label="Pictures of Moegotchi">
+<div class="shots wide">
 <img src="images/moegotchi-popup.webp" alt="The Moegotchi popup, with a task to work on and ten sidekicks to choose from" width="840" height="1190" loading="lazy">
 <img src="images/moegotchi-happy.webp" alt="Kitty the cat smiling beside lecture notes" width="1440" height="900" loading="lazy">
 <img src="images/moegotchi.webp" alt="Kitty scowling beside a cat video, counting down to closing the tab" width="1440" height="900" loading="lazy">
-<img src="images/moegotchi-after.webp" alt="Back on the lecture notes, Kitty says: Not bad. Don’t get used to it." width="1440" height="900" loading="lazy">
 </div>
 <details>
 <summary><h2>Moegotchi</h2><span class="more">Details</span></summary>
@@ -73,12 +72,11 @@
 </article>
 
 <article id="desire-path">
-<div class="strip" tabindex="0" role="region" aria-label="Pictures of Desire Path">
+<div class="shots tall">
 <img src="images/desire-path-plan.webp" alt="Planning a run by postal code, time and pace" width="640" height="1386" loading="lazy">
 <img src="images/desire-path-routes.webp" alt="Three suggested routes: easy, medium and hard" width="640" height="1386" loading="lazy">
 <img src="images/desire-path-run.webp" alt="A run in progress, with a map, time, pace and elevation" width="640" height="1386" loading="lazy">
 <img src="images/desire-path-stats.webp" alt="Run stats: total distance, climb, average pace and personal bests" width="640" height="1386" loading="lazy">
-<img src="images/desire-path-signin.webp" alt="The sign-in page" width="640" height="1386" loading="lazy">
 </div>
 <details>
 <summary><h2>Desire Path</h2><span class="more">Details</span></summary>
@@ -96,18 +94,8 @@
 </article>
 </main>
 
-<section class="study" aria-labelledby="study-title">
-<a href="study/" tabindex="-1" aria-hidden="true"><img src="images/study.webp" alt="" width="1600" height="1000" loading="lazy"></a>
-<div>
-<h2 id="study-title">The study</h2>
-<p>The same site as a gothic room. It’s an experiment.</p>
-<a class="button" href="study/">Enter the study</a>
-</div>
-</section>
-
 <footer>
 <a href="mailto:keithsetiadharma@gmail.com">keithsetiadharma@gmail.com</a>
-<a href="resume.html">Resume as a web page</a>
 </footer>
 </body>
 </html>
